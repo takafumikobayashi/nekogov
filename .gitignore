@@ -1,0 +1,18 @@
+node_modules/
+coverage/
+*.log
+.DS_Store
+
+# 生成物（原本から再生成できるもの）
+*.sqlite
+*.sqlite3
+*.db
+/tmp/
+
+# 秘密情報
+.env
+.env.*
+!.env.example
+
+# 原典の生ファイル（再配布条件を確認するまでコミットしない）
+/data/raw/

@@ -1,0 +1,23 @@
+export * from "./common.ts";
+export * from "./document.ts";
+export * from "./program.ts";
+export * from "./graph.ts";
+export * from "./rule.ts";
+export * from "./question.ts";
+
+import { SourceDocument } from "./document.ts";
+import { Program } from "./program.ts";
+import { GraphEdge, GraphNode } from "./graph.ts";
+import { Rule, RuleResult } from "./rule.ts";
+import { BenchmarkQuestion } from "./question.ts";
+
+/** JSON Schema として書き出す対象。ファイル名 → スキーマ。 */
+export const exportedSchemas = {
+  "source-document": SourceDocument,
+  program: Program,
+  "graph-node": GraphNode,
+  "graph-edge": GraphEdge,
+  rule: Rule,
+  "rule-result": RuleResult,
+  "benchmark-question": BenchmarkQuestion,
+} as const;

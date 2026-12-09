@@ -1,0 +1,22 @@
+[
+  {
+    "id": "edge-example-001",
+    "from": "node-program-example",
+    "type": "APPLIES_IN",
+    "to": "node-jurisdiction-example",
+    "evidence": { "document_id": "doc-example-guide", "locator": "対象地域" },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "unverified"
+  },
+  {
+    "id": "edge-example-002",
+    "from": "node-program-example",
+    "type": "EVIDENCED_BY",
+    "to": "node-document-example",
+    "evidence": { "document_id": "doc-example-guide", "locator": "全体" },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "unverified"
+  }
+]

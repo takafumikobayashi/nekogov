@@ -1,0 +1,30 @@
+{
+  "id": "program-example",
+  "name": "（架空）例示制度",
+  "category": "spay_neuter",
+  "jurisdiction_code": "999999",
+  "administering_agency": "（架空）例示市 例示課",
+  "summary": "構造確認のための架空の制度。",
+  "target": [{ "text": "（架空）対象の例", "evidence": [{ "document_id": "doc-example-guide", "locator": "対象" }] }],
+  "conditions": [{ "text": "（架空）事前申請が必要", "evidence": [{ "document_id": "doc-example-guide", "locator": "申請方法" }] }],
+  "benefits": [],
+  "procedure": [
+    { "order": 1, "text": "（架空）申請する", "evidence": [{ "document_id": "doc-example-guide", "locator": "申請方法" }] },
+    { "order": 2, "text": "（架空）手術を受ける", "evidence": [{ "document_id": "doc-example-guide", "locator": "流れ" }] }
+  ],
+  "contacts": [
+    {
+      "name": "（架空）例示課",
+      "department": null,
+      "url": "https://example.org/contact",
+      "phone": null,
+      "evidence": [{ "document_id": "doc-example-guide", "locator": "問い合わせ先" }]
+    }
+  ],
+  "fiscal_year": null,
+  "effective_from": null,
+  "effective_to": null,
+  "evidence": [{ "document_id": "doc-example-guide", "locator": "全体" }],
+  "review_status": "unverified",
+  "last_checked_at": null
+}

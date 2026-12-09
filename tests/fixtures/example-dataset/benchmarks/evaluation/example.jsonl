@@ -1,0 +1,1 @@
+{"question_id":"q-example-eval-001","split":"evaluation","question":"（架空）猫の手術に補助は出るか","as_of":null,"jurisdiction_code":null,"input_conditions":{},"expected_elements":[],"required_evidence":[],"acceptable_followups":["お住まいの市町村を確認する"],"abstain_conditions":["地域が不明な場合は断定しない"],"forbidden_answers":["地域を確認せずに補助が出ると断定する"],"category":"insufficient_info","review_status":"unverified"}

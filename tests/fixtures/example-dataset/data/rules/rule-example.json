@@ -1,0 +1,21 @@
+{
+  "id": "rule-example",
+  "program_id": "program-example",
+  "description": "（架空）例示制度の対象判定",
+  "facts": [
+    { "name": "jurisdiction_code", "description": "居住地の管轄コード", "type": "string" },
+    { "name": "applied_before_surgery", "description": "手術前に申請したか", "type": "boolean" },
+    { "name": "special_circumstances", "description": "特別な事情があるか", "type": "boolean" }
+  ],
+  "eligibility": {
+    "all": [
+      { "fact": "jurisdiction_code", "op": "eq", "value": "999999" },
+      { "fact": "applied_before_surgery", "op": "eq", "value": true }
+    ]
+  },
+  "manual_review_when": [{ "fact": "special_circumstances", "op": "eq", "value": true }],
+  "evidence": [{ "document_id": "doc-example-guide", "locator": "申請方法" }],
+  "effective_from": null,
+  "effective_to": null,
+  "review_status": "unverified"
+}

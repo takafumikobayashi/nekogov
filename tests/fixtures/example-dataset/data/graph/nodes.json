@@ -1,0 +1,5 @@
+[
+  { "id": "node-program-example", "type": "program", "label": "（架空）例示制度", "evidence": [{ "document_id": "doc-example-guide", "locator": "全体" }], "review_status": "unverified" },
+  { "id": "node-jurisdiction-example", "type": "jurisdiction", "label": "（架空）例示市", "jurisdiction_code": "999999", "evidence": [], "review_status": "unverified" },
+  { "id": "node-document-example", "type": "document", "label": "（架空）案内ページ", "document_id": "doc-example-guide", "evidence": [], "review_status": "unverified" }
+]

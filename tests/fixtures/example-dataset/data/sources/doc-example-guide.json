@@ -1,0 +1,19 @@
+{
+  "document_id": "doc-example-guide",
+  "title": "（架空）例示制度の案内ページ",
+  "source_url": "https://example.org/example-guide",
+  "publisher": "（架空）例示市",
+  "jurisdiction_code": "999999",
+  "document_type": "webpage",
+  "retrieved_at": "2026-12-09T10:00:00+09:00",
+  "published_at": null,
+  "effective_from": null,
+  "effective_to": null,
+  "version": null,
+  "content_hash": "sha256:0000000000000000000000000000000000000000000000000000000000000000",
+  "license_status": "redistributable",
+  "review_status": "unverified",
+  "supersedes": null,
+  "local_text_path": "data/sources/text/doc-example-guide.md",
+  "notes": "テスト用の架空データ"
+}
