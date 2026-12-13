@@ -43,6 +43,8 @@ npm run schemas:generate # Zod スキーマから schemas/*.schema.json を再�
 
 `npm run validate` は、スキーマ検証とファイル間の整合性（根拠文書の参照、ID の重複、エッジの種別、ルールの事実宣言など）を確認し、エラーがあれば終了コード 1 で終わります。別のディレクトリを検証するときは `node src/cli/validate.ts <root>` を使います。
 
+制度データを原典と照合するときは、`npm run review:checklist` で確認用の一覧（`docs/review-checklist.md`）を作ります。データの各記述・条件・関係・評価質問を、根拠のリンクと引用付きで並べます。
+
 ### 抽出の評価（ローカル LLM）
 
 [Ollama](https://ollama.com/) をローカルで起動し、モデルを取得しておきます（`ollama pull qwen3.5:2b` など）。評価基盤はループバックのアドレス（既定は `http://127.0.0.1:11434`）にだけ接続します。
@@ -77,6 +79,7 @@ src/
   schemas/            Zod スキーマ（正本）
   dataset/            読み込みと整合性チェック
   rules/              業務ルールの評価（三値論理）と版の選択
+  review/             原典との照合用の一覧の生成
   facts/              利用者の事実の契約、抽出スキーマの生成、パターン抽出、採点
   providers/          推論の接続（Ollama のローカル API）
   benchmark/          評価の実行・記録・集計

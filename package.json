@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "validate": "node src/cli/validate.ts",
+    "review:checklist": "node src/cli/review-checklist.ts",
     "benchmark": "node src/cli/benchmark.ts",
     "benchmark:report": "node src/cli/benchmark-report.ts",
     "schemas:generate": "node scripts/generate-schemas.ts",
