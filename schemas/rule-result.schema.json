@@ -15,11 +15,53 @@
         "manual_review"
       ]
     },
+    "failed_conditions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      }
+    },
+    "unknown_conditions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      }
+    },
+    "manual_review_triggers": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+      }
+    },
     "missing_facts": {
       "type": "array",
       "items": {
         "type": "string",
         "pattern": "^[a-z][a-z0-9_]*$"
+      }
+    },
+    "invalid_facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "fact": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*$"
+          },
+          "reason": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "required": [
+          "fact",
+          "reason"
+        ],
+        "additionalProperties": false
       }
     },
     "reasons": {
@@ -79,7 +121,11 @@
   "required": [
     "rule_id",
     "outcome",
+    "failed_conditions",
+    "unknown_conditions",
+    "manual_review_triggers",
     "missing_facts",
+    "invalid_facts",
     "reasons",
     "evidence"
   ],

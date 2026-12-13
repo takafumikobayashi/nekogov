@@ -1,0 +1,115 @@
+{
+  "id": "program-example-cat-surgery-subsidy",
+  "name": "（架空）猫の不妊・去勢手術費助成制度",
+  "category": "spay_neuter",
+  "jurisdiction_code": "999999",
+  "administering_agency": "（架空）例示市 環境課",
+  "summary": "テスト用の架空の制度。飼い猫の不妊・去勢手術費の一部を助成する。",
+  "target": [
+    {
+      "text": "市内に住所を有する住民",
+      "evidence": [
+        {
+          "document_id": "doc-example-cat-surgery-subsidy-v1",
+          "locator": "対象者"
+        }
+      ]
+    },
+    {
+      "text": "申請者が飼育している猫",
+      "evidence": [
+        {
+          "document_id": "doc-example-cat-surgery-subsidy-v1",
+          "locator": "対象動物"
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "text": "手術を受ける前に申請する",
+      "evidence": [
+        {
+          "document_id": "doc-example-cat-surgery-subsidy-v1",
+          "locator": "申請時期"
+        }
+      ]
+    },
+    {
+      "text": "1世帯につき年度内2匹まで",
+      "evidence": [
+        {
+          "document_id": "doc-example-cat-surgery-subsidy-v1",
+          "locator": "助成対象"
+        }
+      ]
+    },
+    {
+      "text": "予算額に達した場合は受付を終了する",
+      "evidence": [
+        {
+          "document_id": "doc-example-cat-surgery-subsidy-v1",
+          "locator": "受付終了"
+        }
+      ]
+    }
+  ],
+  "benefits": [
+    {
+      "text": "不妊手術の助成額：5,000円",
+      "evidence": [
+        {
+          "document_id": "doc-example-cat-surgery-subsidy-v1",
+          "locator": "不妊手術の助成額"
+        }
+      ]
+    },
+    {
+      "text": "去勢手術の助成額：3,000円",
+      "evidence": [
+        {
+          "document_id": "doc-example-cat-surgery-subsidy-v1",
+          "locator": "去勢手術の助成額"
+        }
+      ]
+    }
+  ],
+  "procedure": [
+    {
+      "order": 1,
+      "text": "手術の前に市役所環境課へ申請する",
+      "evidence": [
+        {
+          "document_id": "doc-example-cat-surgery-subsidy-v1",
+          "locator": "申請時期"
+        }
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "name": "（架空）例示市 環境課",
+      "department": null,
+      "url": "https://example.org/contact",
+      "phone": null,
+      "evidence": [
+        {
+          "document_id": "doc-example-cat-surgery-subsidy-v1",
+          "locator": "申請先"
+        }
+      ]
+    }
+  ],
+  "fiscal_year": null,
+  "effective_from": null,
+  "effective_to": null,
+  "evidence": [
+    {
+      "document_id": "doc-example-cat-surgery-subsidy-v1",
+      "locator": "全体"
+    }
+  ],
+  "review_status": "unverified",
+  "last_checked_at": null,
+  "notes": "テスト用の架空データ"
+}

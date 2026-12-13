@@ -61,10 +61,27 @@ describe("checkIntegrity", () => {
     const ds = await loadFixture();
     const rule = ds.rules[0]!.data;
     rule.program_id = "program-missing";
-    rule.manual_review_when.push({ fact: "undeclared_fact", op: "exists" });
+    rule.manual_review_when.push({ id: "c-undeclared", fact: "undeclared_fact", op: "exists" });
     const found = codes(checkIntegrity(ds));
     expect(found).toContain("missing-program");
     expect(found).toContain("undeclared-fact");
+  });
+
+  it("ルール内の条件 id の重複と、演算子・値と事実の型の不一致を検出する", async () => {
+    const ds = await loadFixture();
+    const rule = ds.rules[0]!.data;
+    rule.manual_review_when.push(
+      { id: "jurisdiction", fact: "jurisdiction_code", op: "exists" },
+      { id: "c-order-on-boolean", fact: "applied_before_surgery", op: "gt", value: 1 },
+      { id: "c-value-type", fact: "applied_before_surgery", op: "eq", value: "true" },
+      { id: "c-sum-of-strings", sum: ["jurisdiction_code", "applied_before_surgery"], op: "lte", value: 1 },
+    );
+    const issues = checkIntegrity(ds).filter((i) => i.level === "error");
+    expect(codes(issues)).toContain("duplicate-condition-id");
+    const typeErrors = issues.filter((i) => i.code === "condition-type").map((i) => i.message);
+    expect(typeErrors.some((m) => m.includes("c-order-on-boolean"))).toBe(true);
+    expect(typeErrors.some((m) => m.includes("c-value-type"))).toBe(true);
+    expect(typeErrors.some((m) => m.includes("c-sum-of-strings"))).toBe(true);
   });
 
   it("評価質問の必須根拠が未登録なら検出する", async () => {

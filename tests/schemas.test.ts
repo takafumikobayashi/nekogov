@@ -108,8 +108,8 @@ describe("Rule", () => {
       ...rule,
       eligibility: {
         any: [
-          { not: { fact: "special_circumstances", op: "exists" } },
-          { all: [{ fact: "jurisdiction_code", op: "in", value: ["999999"] }] },
+          { not: { id: "c-special", fact: "special_circumstances", op: "exists" } },
+          { all: [{ id: "c-jurisdiction", fact: "jurisdiction_code", op: "in", value: ["999999"] }] },
         ],
       },
     });
@@ -117,9 +117,35 @@ describe("Rule", () => {
   });
 
   it("演算子と value の組み合わせを検査する", () => {
-    expect(Comparison.safeParse({ fact: "a", op: "exists", value: 1 }).success).toBe(false);
-    expect(Comparison.safeParse({ fact: "a", op: "eq" }).success).toBe(false);
-    expect(Comparison.safeParse({ fact: "a", op: "in", value: "x" }).success).toBe(false);
+    expect(Comparison.safeParse({ id: "c", fact: "a", op: "exists", value: 1 }).success).toBe(false);
+    expect(Comparison.safeParse({ id: "c", fact: "a", op: "eq" }).success).toBe(false);
+    expect(Comparison.safeParse({ id: "c", fact: "a", op: "in", value: "x" }).success).toBe(false);
+  });
+
+  it("条件の id を必須にする", () => {
+    expect(Comparison.safeParse({ fact: "a", op: "exists" }).success).toBe(false);
+  });
+
+  it("左辺は fact か sum のどちらか一方に限る", () => {
+    expect(Comparison.safeParse({ id: "c", op: "eq", value: 1 }).success).toBe(false);
+    expect(
+      Comparison.safeParse({ id: "c", fact: "a", sum: ["a", "b"], op: "eq", value: 1 }).success,
+    ).toBe(false);
+    expect(Comparison.safeParse({ id: "c", sum: ["a", "b"], op: "lte", value: 2 }).success).toBe(true);
+  });
+
+  it("sum には数値の value と比較演算子だけを使える", () => {
+    expect(Comparison.safeParse({ id: "c", sum: ["a", "b"], op: "lte", value: "2" }).success).toBe(false);
+    expect(Comparison.safeParse({ id: "c", sum: ["a", "b"], op: "in", value: [1] }).success).toBe(false);
+    expect(Comparison.safeParse({ id: "c", sum: ["a"], op: "lte", value: 2 }).success).toBe(false);
+  });
+
+  it("事実の制約は型に合うものだけを受け付ける", () => {
+    const withFact = (f: object) => Rule.safeParse({ ...rule, facts: [...rule.facts, f] }).success;
+    expect(withFact({ name: "n", description: "d", type: "number", integer: true, minimum: 0 })).toBe(true);
+    expect(withFact({ name: "n", description: "d", type: "boolean", minimum: 0 })).toBe(false);
+    expect(withFact({ name: "n", description: "d", type: "number", enum: ["a"] })).toBe(false);
+    expect(withFact({ name: "n", description: "d", type: "number", minimum: 3, maximum: 1 })).toBe(false);
   });
 
   it("facts の重複を拒否する", () => {

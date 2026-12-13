@@ -1,0 +1,128 @@
+{
+  "id": "rule-example-cat-surgery-subsidy-v2",
+  "program_id": "program-example-cat-surgery-subsidy",
+  "description": "（架空）助成の対象判定（v2、上限3匹）。金額の計算は含まない",
+  "facts": [
+    {
+      "name": "resides_in_city",
+      "description": "申請者が市内に住所を有するか",
+      "type": "boolean"
+    },
+    {
+      "name": "cat_kept_by_applicant",
+      "description": "手術を受ける猫を申請者が飼育しているか",
+      "type": "boolean"
+    },
+    {
+      "name": "applied_before_surgery",
+      "description": "手術を受ける前に申請するか（したか）",
+      "type": "boolean"
+    },
+    {
+      "name": "household_subsidized_count_this_year",
+      "description": "申請者と同一の世帯が、同じ年度にすでに助成を受けた猫の頭数",
+      "type": "number",
+      "integer": true,
+      "minimum": 0
+    },
+    {
+      "name": "requested_count",
+      "description": "今回新たに助成を申請する猫の頭数（何匹目かという順序ではない）",
+      "type": "number",
+      "integer": true,
+      "minimum": 1
+    },
+    {
+      "name": "accepting_applications",
+      "description": "予算額に達しておらず、受付が続いているか（制度側の状態）",
+      "type": "boolean"
+    }
+  ],
+  "eligibility": {
+    "all": [
+      {
+        "id": "residence",
+        "description": "市内に住所を有する住民であること",
+        "fact": "resides_in_city",
+        "op": "eq",
+        "value": true,
+        "evidence": [
+          {
+            "document_id": "doc-example-cat-surgery-subsidy-v2",
+            "locator": "対象者",
+            "quote": "市内に住所を有する住民"
+          }
+        ]
+      },
+      {
+        "id": "kept-cat",
+        "description": "申請者が飼育している猫であること",
+        "fact": "cat_kept_by_applicant",
+        "op": "eq",
+        "value": true,
+        "evidence": [
+          {
+            "document_id": "doc-example-cat-surgery-subsidy-v2",
+            "locator": "対象動物",
+            "quote": "申請者が飼育している猫"
+          }
+        ]
+      },
+      {
+        "id": "apply-before-surgery",
+        "description": "手術を受ける前に申請すること",
+        "fact": "applied_before_surgery",
+        "op": "eq",
+        "value": true,
+        "evidence": [
+          {
+            "document_id": "doc-example-cat-surgery-subsidy-v2",
+            "locator": "申請時期",
+            "quote": "手術を受ける前"
+          }
+        ]
+      },
+      {
+        "id": "annual-limit",
+        "description": "1世帯につき年度内3匹までであること",
+        "sum": [
+          "household_subsidized_count_this_year",
+          "requested_count"
+        ],
+        "op": "lte",
+        "value": 3,
+        "evidence": [
+          {
+            "document_id": "doc-example-cat-surgery-subsidy-v2",
+            "locator": "助成対象",
+            "quote": "1世帯につき年度内3匹まで"
+          }
+        ]
+      },
+      {
+        "id": "budget-open",
+        "description": "予算額に達しておらず受付中であること",
+        "fact": "accepting_applications",
+        "op": "eq",
+        "value": true,
+        "evidence": [
+          {
+            "document_id": "doc-example-cat-surgery-subsidy-v2",
+            "locator": "受付終了",
+            "quote": "予算額に達した場合は受付を終了する"
+          }
+        ]
+      }
+    ]
+  },
+  "manual_review_when": [],
+  "evidence": [
+    {
+      "document_id": "doc-example-cat-surgery-subsidy-v2",
+      "locator": "全体"
+    }
+  ],
+  "effective_from": "2027-04-01",
+  "effective_to": null,
+  "review_status": "unverified"
+}

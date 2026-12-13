@@ -59,21 +59,41 @@ BenchmarkQuestion ── required_evidence[] ───────────�
 ```json
 {
   "all": [
-    { "fact": "jurisdiction_code", "op": "eq", "value": "..." },
-    { "any": [ { "fact": "...", "op": "in", "value": ["...", "..."] },
-               { "not": { "fact": "...", "op": "exists" } } ] }
+    { "id": "residence", "description": "市内に住所を有すること", "fact": "resides_in_city", "op": "eq", "value": true,
+      "evidence": [{ "document_id": "...", "locator": "対象者" }] },
+    { "id": "annual-limit", "sum": ["already_count", "requested_count"], "op": "lte", "value": 2 },
+    { "any": [ { "id": "...", "fact": "...", "op": "in", "value": ["...", "..."] },
+               { "not": { "id": "...", "fact": "...", "op": "exists" } } ] }
   ]
 }
 ```
 
-演算子は `eq` `neq` `in` `not_in` `gt` `gte` `lt` `lte` `exists` です。評価器（Phase 3）は三値論理（真・偽・不明）で評価し、次の順で結果を決める予定です。
+- 比較条件（葉）は `id`（ルール内で一意）を必ず持ち、`description` と `evidence`（条件ごとの根拠）を持てます。判定結果から根拠の条項をたどるためです。
+- 左辺は1つの事実（`fact`）か、数値の事実の合計（`sum`）のどちらかです。任意の式やコードは書けません（許可リスト方式）。
+- 演算子は `eq` `neq` `in` `not_in` `gt` `gte` `lt` `lte` `exists` です。`gt` などの大小比較は number と date の事実にだけ使えます。
+- 事実の定義（`facts`）には `integer` `minimum` `maximum`（number）、`enum`（string）の制約を付けられます。
+- 演算子・値と事実の型の組み合わせや条件 `id` の重複は、検証 CLI と評価器の両方で検査します（`ruleConsistencyErrors`）。
 
-1. `eligibility` が偽 → `ineligible`
-2. `manual_review_when` のいずれかが真 → `manual_review`
-3. `eligibility` が不明（必要な事実がない） → `unknown`。不足している事実を `missing_facts` で返す
-4. それ以外 → `eligible`
+原文の条件を数式に読み替えると、解釈の誤りが入り込みます。そのため、原文どおりに利用者へ確認できる条件は、真偽値の事実として表します（例：「構成員の半数以上が市内在住又は在勤」→ `boolean` の事実）。
 
-`verified` でないルールは確定した判定に使いません。
+### ルールの評価（`src/rules/`）
+
+`evaluateRule(rule, facts)` は、確認済みの事実を三値論理（真・偽・不明）で評価し、次の順で結果を決めます。
+
+1. `manual_review_when` のいずれかが真 → `manual_review`。人の判断を要する事情は、不成立の判定を覆すことがあるため最優先にします
+2. `eligibility` が偽 → `ineligible`。ただし `manual_review_when` に不明が残っていれば `unknown`
+3. `eligibility` が真で、`manual_review_when` がすべて偽 → `eligible`
+4. それ以外 → `unknown`
+
+- 確認済みの必要条件が成立しなければ、他の事実が不明でも `ineligible` を返します。
+- `null`・未入力の事実は `missing_facts`、定義に合わない値（負数、小数、型違いなど）は `invalid_facts` として返し、どちらも「不明」として扱います。値を推測で補いません。`0` と `false` は確認済みの値です。
+- 結果には、偽になった条件（`failed_conditions`）、不明だった条件（`unknown_conditions`）、人の判断が必要になった条件（`manual_review_triggers`）、理由、判定に効いた条件の根拠を含めます。
+- ルールに宣言されていない事実が入力されたら、例外にします。
+- 評価器は制度に依存しません。事実の名前はルールの定義から読み取ります。
+
+`selectRule(rules, program_id, as_of)` は、基準日に有効な版を1つ選びます。基準日は暗黙に「今日」とせず、呼び出し側が指定します。該当する版が複数あれば `ambiguous` を返し、推測では選びません。
+
+`verified` でないルールは確定した案内に使いません（Step 5 の回答生成で確認します）。結果は制度の正式な決定ではなく、記載された条件に照らした機械的な判定です。
 
 ## 4. 今後の構成（予定）
 
@@ -81,7 +101,7 @@ BenchmarkQuestion ── required_evidence[] ───────────�
 |---|---|---|
 | 1 | 原典の取得・ハッシュ計算の補助 | `src/ingest/`, `scripts/` |
 | 2 | SQLite FTS5 による全文検索、地域・時点フィルター、検索 CLI | `src/retrieval/` |
-| 3 | nodes/edges テーブルと再帰 CTE による関係探索、ルール評価器 | `src/graph/`, `src/rules/` |
+| 3 | nodes/edges テーブルと再帰 CTE による関係探索（ルール評価器は Step 1 で実装済み） | `src/graph/` |
 | 4 | Ollama などの推論アダプタ、ベクトル検索 | `src/providers/` |
 | 4〜5 | 比較試験の実行と記録（JSONL） | `src/evaluation/`, `results/` |
 

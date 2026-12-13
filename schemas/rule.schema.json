@@ -36,6 +36,27 @@
               "boolean",
               "date"
             ]
+          },
+          "integer": {
+            "description": "number のとき整数に限る",
+            "type": "boolean"
+          },
+          "minimum": {
+            "description": "number の下限（含む）",
+            "type": "number"
+          },
+          "maximum": {
+            "description": "number の上限（含む）",
+            "type": "number"
+          },
+          "enum": {
+            "description": "string の選択肢",
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
           }
         },
         "required": [
@@ -157,9 +178,27 @@
         {
           "type": "object",
           "properties": {
+            "id": {
+              "type": "string",
+              "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+            },
+            "description": {
+              "description": "条件の説明。判定理由の表示に使う",
+              "type": "string",
+              "minLength": 1
+            },
             "fact": {
               "type": "string",
               "pattern": "^[a-z][a-z0-9_]*$"
+            },
+            "sum": {
+              "description": "合計する数値の事実",
+              "minItems": 2,
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              }
             },
             "op": {
               "type": "string",
@@ -195,10 +234,59 @@
                   }
                 }
               ]
+            },
+            "evidence": {
+              "description": "この条件の根拠。省略時はルール全体の根拠",
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "document_id": {
+                    "type": "string",
+                    "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+                  },
+                  "locator": {
+                    "type": "string",
+                    "minLength": 1,
+                    "description": "見出し、条項、項目名など根拠箇所を特定する記述"
+                  },
+                  "page": {
+                    "anyOf": [
+                      {
+                        "type": "integer",
+                        "exclusiveMinimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  },
+                  "quote": {
+                    "description": "根拠の短い引用。転載条件の範囲内に限る",
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 200
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "document_id",
+                  "locator"
+                ],
+                "additionalProperties": false
+              }
             }
           },
           "required": [
-            "fact",
+            "id",
             "op"
           ],
           "additionalProperties": false

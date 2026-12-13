@@ -1,5 +1,6 @@
 import {
   collectFacts,
+  ruleConsistencyErrors,
   type EdgeType,
   type Evidence,
   type NodeType,
@@ -127,13 +128,10 @@ export function checkIntegrity(ds: Dataset): Issue[] {
     if (!programs.has(r.program_id)) {
       error("missing-program", `program_id "${r.program_id}" が登録されていない`, file);
     }
-    const declared = new Set(r.facts.map((f) => f.name));
+    for (const e of ruleConsistencyErrors(r)) error(e.code, e.message, file);
     const used = new Set<string>();
     [r.eligibility, ...r.manual_review_when].forEach((c) => collectFacts(c, used));
-    for (const name of used) {
-      if (!declared.has(name)) error("undeclared-fact", `事実 "${name}" が facts に宣言されていない`, file);
-    }
-    for (const name of declared) {
+    for (const name of r.facts.map((f) => f.name)) {
       if (!used.has(name)) warn("unused-fact", `事実 "${name}" は条件で使われていない`, file);
     }
   }
