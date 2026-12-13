@@ -306,7 +306,7 @@
   {
     "id": "node-doc-hiroshima-city-community-cat-guideline",
     "type": "document",
-    "label": "広島市地域猫ガイドライン",
+    "label": "広島市地域猫活動ガイドライン",
     "jurisdiction_code": "341002",
     "document_id": "doc-hiroshima-city-community-cat-guideline",
     "evidence": [],
@@ -360,7 +360,7 @@
   {
     "id": "node-doc-hiroshima-pref-community-cat-criteria",
     "type": "document",
-    "label": "地域猫活動協力基準（広島県動物愛護センター地域猫活動協力実施要領 別表）",
+    "label": "別表 地域猫活動協力基準",
     "jurisdiction_code": "340006",
     "document_id": "doc-hiroshima-pref-community-cat-criteria",
     "evidence": [],

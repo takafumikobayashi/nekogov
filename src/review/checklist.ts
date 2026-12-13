@@ -1,6 +1,19 @@
 import type { Dataset } from "../dataset/types.ts";
 import type { Claim, Condition, Evidence } from "../schemas/index.ts";
 
+/** URL をコード表記にする。GitHub などで自動的にリンクにならないようにする。 */
+function code(url: string): string {
+  return `\`${url}\``;
+}
+
+/**
+ * 文中の URL をコード表記にする。
+ * 原典のサイトはトップページ以外へのリンクを控えるよう求めているため、一覧では個別ページをリンクにしない。
+ */
+export function unlink(text: string): string {
+  return text.replace(/https?:\/\/[^\s、。，）)」』`]+/g, (u) => code(u));
+}
+
 export interface ChecklistOptions {
   /** verified の項目も載せるか。既定は載せない（照合が残っているものだけ）。 */
   includeVerified?: boolean;
@@ -21,7 +34,7 @@ export function renderChecklist(ds: Dataset, opts: ChecklistOptions): string {
 
   const evLine = (e: Evidence, indent = "  "): string => {
     const d = docs.get(e.document_id);
-    const title = d === undefined ? e.document_id : `[${d.title}](${d.source_url})`;
+    const title = d === undefined ? e.document_id : `${d.title}（${code(d.source_url)}）`;
     const page = e.page != null ? `、${e.page}ページ` : "";
     const quote = e.quote != null ? `\n${indent}  > ${e.quote}` : "";
     return `${indent}- 根拠：${title} — ${e.locator}${page}${quote}`;
@@ -37,7 +50,9 @@ export function renderChecklist(ds: Dataset, opts: ChecklistOptions): string {
   p();
   p("## 使い方");
   p();
-  p("各項目について、根拠のリンク先（原典）の該当箇所を開き、次を確かめてチェックを付けます。");
+  p("各項目について、根拠の URL（原典）をブラウザで開いて該当箇所を探し、次を確かめてチェックを付けます。");
+  p();
+  p("URL はリンクにしていません。原典のサイト（広島県・広島市・安芸高田市）は、トップページ以外へのリンクを控えるよう求めているためです。");
   p();
   p("1. 記述の内容が原典と一致している（言い換えで意味が変わっていない、条件の抜けや追加がない）");
   p("2. 引用（> の行）が原典と一字一句一致している");
@@ -58,11 +73,11 @@ export function renderChecklist(ds: Dataset, opts: ChecklistOptions): string {
     p(`### ${d.title}`);
     p();
     p(`- [ ] \`${d.document_id}\`（${d.review_status}）`);
-    p(`  - URL：${d.source_url}`);
+    p(`  - URL：${code(d.source_url)}`);
     p(`  - 発行：${d.publisher}／種別：${d.document_type}／団体コード：${d.jurisdiction_code}`);
     p(`  - 公開日：${d.published_at ?? "null"}／施行日：${d.effective_from ?? "null"}／終了日：${d.effective_to ?? "null"}／版：${d.version ?? "null"}`);
     p(`  - 利用条件：${d.license_status}／取得：${d.retrieved_at}`);
-    if (d.notes) p(`  - メモ：${d.notes}`);
+    if (d.notes) p(`  - メモ：${unlink(d.notes)}`);
     p();
   }
 
@@ -76,7 +91,7 @@ export function renderChecklist(ds: Dataset, opts: ChecklistOptions): string {
     p(`\`${pr.id}\`（${pr.review_status}）／団体コード ${pr.jurisdiction_code}／年度 ${pr.fiscal_year ?? "null"}／期間 ${pr.effective_from ?? "null"}〜${pr.effective_to ?? "null"}`);
     p();
     if (pr.notes) {
-      p(`> メモ：${pr.notes}`);
+      p(`> メモ：${unlink(pr.notes)}`);
       p();
     }
     p("**概要**（個別の根拠はなく、下の各項目の要約です）");
@@ -101,7 +116,7 @@ export function renderChecklist(ds: Dataset, opts: ChecklistOptions): string {
     p("**窓口**");
     p();
     for (const c of pr.contacts) {
-      p(`- [ ] ${c.name}${c.department ? `（${c.department}）` : ""}／電話 ${c.phone ?? "null"}／${c.url ?? ""}`);
+      p(`- [ ] ${c.name}${c.department ? `（${c.department}）` : ""}／電話 ${c.phone ?? "null"}／${c.url != null ? code(c.url) : ""}`);
       c.evidence.forEach((e) => p(evLine(e)));
     }
     p();
@@ -193,7 +208,7 @@ export function renderChecklist(ds: Dataset, opts: ChecklistOptions): string {
     list("保留の条件", q.abstain_conditions);
     list("禁止する回答", q.forbidden_answers);
     q.required_evidence.forEach((e) => p(evLine(e)));
-    if (q.notes) p(`  - メモ：${q.notes}`);
+    if (q.notes) p(`  - メモ：${unlink(q.notes)}`);
     p();
   }
   return out.join("\n");
