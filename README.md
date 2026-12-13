@@ -16,7 +16,7 @@ NekoGov は、実在する猫に関する行政情報（マイクロチップ登
 
 ## 現在の状況
 
-**Step 2（利用者の事実の契約）完了**。まだ制度データはありません。手動の探索的実証（ローカル LLM、グラフ、ルール）は済んでおり、結果は `docs/` の報告書にあります。進め方は [実装計画](docs/implementation-plan.md) を正とします。
+**Step 4（評価基盤）完了**。Step 3（実データの登録）は未着手。まだ制度データはありません。手動の探索的実証（ローカル LLM、グラフ、ルール）は済んでおり、結果は `docs/` の報告書にあります。進め方は [実装計画](docs/implementation-plan.md) を正とします。
 
 | Step | 内容 | 状態 |
 |---|---|---|
@@ -25,7 +25,7 @@ NekoGov は、実在する猫に関する行政情報（マイクロチップ登
 | 1 | ルール評価部分と oracle 試験（LLM なし） | 完了 |
 | 2 | 利用者の事実の契約、LLM を使わない抽出の基準 | 完了 |
 | 3 | 実データの登録（広島市・広島県・安芸高田市の地域猫支援、評価質問10問） | 未着手（並行） |
-| 4 | 評価基盤（Ollama 接続、JSONL、採点、集計） | 未着手 |
+| 4 | 評価基盤（Ollama 接続、JSONL、採点、集計） | 完了 |
 | 5 | テンプレートによる回答 | 未着手 |
 | 6 | SQLite 全文検索、グラフ、通常 RAG と GraphRAG の比較 | 未着手 |
 | 以降 | 評価データの拡充、UI、閉域検証、AWS 比較 | 未着手 |
@@ -42,6 +42,24 @@ npm run schemas:generate # Zod スキーマから schemas/*.schema.json を再�
 ```
 
 `npm run validate` は、スキーマ検証とファイル間の整合性（根拠文書の参照、ID の重複、エッジの種別、ルールの事実宣言など）を確認し、エラーがあれば終了コード 1 で終わります。別のディレクトリを検証するときは `node src/cli/validate.ts <root>` を使います。
+
+### 抽出の評価（ローカル LLM）
+
+[Ollama](https://ollama.com/) をローカルで起動し、モデルを取得しておきます（`ollama pull qwen3.5:2b` など）。評価基盤はループバックのアドレス（既定は `http://127.0.0.1:11434`）にだけ接続します。
+
+```sh
+ollama serve   # 別のターミナルで起動（例：OLLAMA_HOST=127.0.0.1:11434 OLLAMA_NO_CLOUD=1 ollama serve）
+
+npm run benchmark -- --methods pattern                                    # LLM を使わない基準だけ
+npm run benchmark -- --models qwen3.5:0.8b --methods g5e-legacy --cases e1 --dry-run   # プロンプトの確認だけ
+npm run benchmark -- --models qwen3.5:2b,qwen3.5:4b --methods g5e-legacy,values,with-quote --repeat 3
+npm run benchmark:report -- --input results/runs/<run_id>.jsonl --out results/runs/<run_id>.md
+```
+
+- 既定のデータは架空制度のテスト用データ（`tests/fixtures/example-cat-surgery-subsidy`）です。方式は `extraction/methods.json`、ケースは `extraction/cases-development.jsonl` で定義します。
+- 生成設定の既定値は `temperature 0`、`num_predict 256`、`num_ctx 2048`、Thinking なしです（`--temperature` などで変更できます）。
+- モデルは1つずつ順に実行し、開始前・終了後にメモリから降ろします。空きメモリが `--min-free-percent`（既定 10%）を下回ると中断します。
+- 記録（JSONL）は1試行ずつ追記します。プロンプト、応答の原文、計測値、エラー、抽出した事実、採点、モデルの digest、メモリの観察値を含みます。集計（Markdown）は JSONL から再生成できる派生物です。
 
 ## ディレクトリ構成
 
@@ -60,10 +78,12 @@ src/
   dataset/            読み込みと整合性チェック
   rules/              業務ルールの評価（三値論理）と版の選択
   facts/              利用者の事実の契約、抽出スキーマの生成、パターン抽出、採点
+  providers/          推論の接続（Ollama のローカル API）
+  benchmark/          評価の実行・記録・集計
   cli/                コマンドラインツール
 scripts/              補助スクリプト
 tests/                テストと架空の例示データセット
-results/              公開可能な実測結果（manual/ は手動実験の生ファイル）
+results/              公開可能な実測結果（manual/ は手動実験の生ファイル、runs/ は評価基盤の記録）
 docs/                 設計文書
 ```
 

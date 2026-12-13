@@ -1,0 +1,628 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "run"
+        },
+        "record_version": {
+          "type": "number",
+          "const": 1
+        },
+        "run_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "started_at": {
+          "type": "string"
+        },
+        "dataset": {
+          "type": "object",
+          "properties": {
+            "root": {
+              "type": "string"
+            },
+            "hash": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "root",
+            "hash"
+          ],
+          "additionalProperties": false
+        },
+        "rule_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "options": {
+          "type": "object",
+          "properties": {
+            "temperature": {
+              "type": "number"
+            },
+            "num_predict": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "num_ctx": {
+              "type": "integer",
+              "exclusiveMinimum": 0,
+              "maximum": 9007199254740991
+            },
+            "seed": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "think": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "temperature",
+            "num_predict",
+            "num_ctx",
+            "think"
+          ],
+          "additionalProperties": false
+        },
+        "repeat": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "models": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "methods": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          }
+        },
+        "case_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+          }
+        },
+        "environment": {
+          "type": "object",
+          "properties": {
+            "platform": {
+              "type": "string"
+            },
+            "release": {
+              "type": "string"
+            },
+            "arch": {
+              "type": "string"
+            },
+            "cpu": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "total_memory_mb": {
+              "type": "number"
+            },
+            "node": {
+              "type": "string"
+            },
+            "runtime": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "version": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "version"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "platform",
+            "release",
+            "arch",
+            "cpu",
+            "total_memory_mb",
+            "node",
+            "runtime"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "type",
+        "record_version",
+        "run_id",
+        "started_at",
+        "dataset",
+        "rule_id",
+        "options",
+        "repeat",
+        "models",
+        "methods",
+        "case_ids",
+        "environment"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "model"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "event": {
+          "type": "string",
+          "enum": [
+            "start",
+            "end",
+            "abort"
+          ]
+        },
+        "model": {
+          "type": "string"
+        },
+        "model_digest": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "unloaded": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "memory": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "at": {
+                  "type": "string"
+                },
+                "swap_used_mb": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "swap_total_mb": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                },
+                "free_percent": {
+                  "type": [
+                    "number",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "at",
+                "swap_used_mb",
+                "swap_total_mb",
+                "free_percent"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "note": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "run_id",
+        "event",
+        "model",
+        "model_digest",
+        "unloaded",
+        "memory",
+        "note"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "type": {
+          "type": "string",
+          "const": "trial"
+        },
+        "run_id": {
+          "type": "string"
+        },
+        "started_at": {
+          "type": "string"
+        },
+        "case_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "split": {
+          "type": "string",
+          "enum": [
+            "development",
+            "evaluation"
+          ]
+        },
+        "method_id": {
+          "type": "string",
+          "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"
+        },
+        "model": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "model_digest": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "iteration": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 9007199254740991
+        },
+        "load_state": {
+          "anyOf": [
+            {
+              "type": "string",
+              "enum": [
+                "cold",
+                "warm"
+              ]
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "prompt_hash": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "schema_hash": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "text_hash": {
+          "type": "string"
+        },
+        "prompt": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "raw_response": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "done_reason": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "metrics": {
+          "type": "object",
+          "properties": {
+            "wall_ms": {
+              "type": "number"
+            },
+            "total_duration_ns": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "load_duration_ns": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "prompt_eval_count": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "prompt_eval_cached_count": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "prompt_eval_duration_ns": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "eval_count": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "eval_duration_ns": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "wall_ms",
+            "total_duration_ns",
+            "load_duration_ns",
+            "prompt_eval_count",
+            "prompt_eval_cached_count",
+            "prompt_eval_duration_ns",
+            "eval_count",
+            "eval_duration_ns"
+          ],
+          "additionalProperties": false
+        },
+        "error": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "stage": {
+                  "type": "string",
+                  "enum": [
+                    "http",
+                    "api",
+                    "timeout",
+                    "parse"
+                  ]
+                },
+                "message": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "stage",
+                "message"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "parsed": {},
+        "schema_errors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "facts": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "fact": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              },
+              "status": {
+                "type": "string",
+                "enum": [
+                  "missing",
+                  "candidate",
+                  "confirmed",
+                  "conflict",
+                  "invalid"
+                ]
+              },
+              "value": {
+                "type": [
+                  "string",
+                  "number",
+                  "boolean",
+                  "null"
+                ]
+              },
+              "evidence": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "start": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "end": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "text": {
+                        "type": "string",
+                        "minLength": 1
+                      }
+                    },
+                    "required": [
+                      "start",
+                      "end",
+                      "text"
+                    ],
+                    "additionalProperties": false
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "source": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "enum": [
+                      "form",
+                      "pattern",
+                      "llm",
+                      "user_confirmed"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "reason": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "candidates": {
+                "type": "array",
+                "items": {
+                  "type": [
+                    "string",
+                    "number",
+                    "boolean"
+                  ]
+                }
+              },
+              "raw_value": {}
+            },
+            "required": [
+              "fact",
+              "status",
+              "value",
+              "evidence",
+              "source",
+              "reason"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "scores": {
+          "anyOf": [
+            {
+              "type": "object",
+              "propertyNames": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9_]*$"
+              },
+              "additionalProperties": {
+                "type": "string"
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "exact": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "dangerous": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        }
+      },
+      "required": [
+        "type",
+        "run_id",
+        "started_at",
+        "case_id",
+        "split",
+        "method_id",
+        "model",
+        "model_digest",
+        "iteration",
+        "load_state",
+        "prompt_hash",
+        "schema_hash",
+        "text_hash",
+        "prompt",
+        "raw_response",
+        "done_reason",
+        "metrics",
+        "error",
+        "parsed",
+        "schema_errors",
+        "facts",
+        "scores",
+        "exact",
+        "dangerous"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

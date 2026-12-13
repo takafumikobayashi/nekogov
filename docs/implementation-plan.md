@@ -1,7 +1,7 @@
 # 実装計画
 
 - 作成日：2026-12-13
-- 状態：合意済みの方針と作業計画。Step 1・2 は実装済み（2026-12-13）
+- 状態：合意済みの方針と作業計画。Step 1・2・4 は実装済み（2026-12-13）
 - 前提となる文書：[concept.md](concept.md)、[development-roadmap.md](development-roadmap.md)、[local-llm-validation-report.md](local-llm-validation-report.md)、[graphrag-rule-engine-validation-report.md](graphrag-rule-engine-validation-report.md)
 
 この文書は、2つの探索的実証（2026-12-12、12-13）の結果と Phase 0 の実装を踏まえ、次に何をどの順で作るかを決めるものです。フェーズの区切りは、コンセプト10章とロードマップ2章の表に代えて、この文書の4章を正とします。数値目標は、ベースラインを測ってから決めます。
@@ -145,6 +145,13 @@ LLM を使わず、確認済みの事実を入力したときに、正しい判�
 - 同じ設定で再実行でき、失敗した試行も記録される。
 - 1つのコマンドで、モデル・方式・ケースごとの集計が出る。
 - 再実行の手順が README に書かれている。
+
+実装（2026-12-13）：
+
+- 方式は `extraction/methods.json` で定義する。`pattern`（LLM なし）、`g5e-legacy`（手動実験 G5-E のプロンプト・スキーマをそのまま再現）、`values`（M2）、`with-quote`（M3）。`values` と `with-quote` のスキーマとプロンプトの項目は、ルールから生成する。
+- 評価ケースのスキーマは Step 2 の `ExtractionCase` を使う。最終回答（判定）のケースは Step 5 で追加する。
+- スキーマ違反は試行の失敗にせず、`schema_errors` に記録したうえで採点する（定義に合わない値は `rejected` になり、ルールには渡らない）。HTTP・API・タイムアウト・JSON の構文の失敗は採点せず、集計の分母には含める。
+- 0.8B で E1 を1回実行し、手動実験と同じ出力（`{"alreadySubsidizedCount": 1, "requestedCount": 2}`、出力28 tokens）を得た。このとき swap が約 1.3 GB 増えた（5.4 GB → 6.8 GB）。
 
 ### Step 5：テンプレートによる回答
 

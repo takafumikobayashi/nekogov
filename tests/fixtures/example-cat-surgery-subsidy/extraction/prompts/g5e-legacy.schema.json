@@ -1,0 +1,26 @@
+{
+  "type": "object",
+  "properties": {
+    "alreadySubsidizedCount": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 0,
+      "description": "今年度すでに助成を受けた頭数"
+    },
+    "requestedCount": {
+      "type": [
+        "integer",
+        "null"
+      ],
+      "minimum": 1,
+      "description": "今回新たに助成を希望する頭数。何匹目という順序ではなく、今回の申請数量"
+    }
+  },
+  "required": [
+    "alreadySubsidizedCount",
+    "requestedCount"
+  ],
+  "additionalProperties": false
+}

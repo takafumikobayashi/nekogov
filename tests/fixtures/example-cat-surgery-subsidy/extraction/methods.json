@@ -1,0 +1,41 @@
+{
+  "rule_id": "rule-example-cat-surgery-subsidy-v1",
+  "cases": "cases-development.jsonl",
+  "methods": [
+    {
+      "id": "pattern",
+      "kind": "pattern",
+      "description": "パターン抽出（LLM を使わない基準 R6）",
+      "patterns": "patterns-v1.json"
+    },
+    {
+      "id": "g5e-legacy",
+      "kind": "llm",
+      "description": "手動実験 G5-E の再現（頭数2項目のみ、旧キー名）",
+      "prompt": "prompts/g5e-legacy.txt",
+      "schema": { "file": "prompts/g5e-legacy.schema.json" },
+      "variant": "values",
+      "key_map": {
+        "alreadySubsidizedCount": "household_subsidized_count_this_year",
+        "requestedCount": "requested_count"
+      },
+      "facts": ["household_subsidized_count_this_year", "requested_count"]
+    },
+    {
+      "id": "values",
+      "kind": "llm",
+      "description": "値だけを抽出（方式 M2）。スキーマとプロンプトの項目はルールから生成",
+      "prompt": "prompts/extract-values.txt",
+      "schema": { "generate": "values" },
+      "variant": "values"
+    },
+    {
+      "id": "with-quote",
+      "kind": "llm",
+      "description": "値と引用を抽出（方式 M3）。引用は利用者の原文で照合",
+      "prompt": "prompts/extract-with-quote.txt",
+      "schema": { "generate": "with_quote" },
+      "variant": "with_quote"
+    }
+  ]
+}

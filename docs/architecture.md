@@ -114,6 +114,22 @@ BenchmarkQuestion ── required_evidence[] ───────────�
 - パターン抽出（LLM を使わない基準）は、制度ごとのデータ（`PatternSet`）で定義します。序数・過去年度・第三者・訂正など、安全に解釈できない表現（blocker）に当たった事実は、値を推測せずに理由付きで `missing` にします。
 - 採点（`scoreCase`）は、正解・正しい未確定・誤った値・存在しない値の補完・過剰な保留・定義違反を分けて数えます。危険な誤りは「誤った値」と「存在しない値の補完」です。
 
+### 評価基盤（`src/providers/`、`src/benchmark/`）
+
+```text
+extraction/methods.json ─┐
+cases-development.jsonl ─┼─▶ loadSuite ─▶ runBenchmark ─▶ JSONL（正本）─▶ benchmark:report ─▶ Markdown
+ルール・パターン定義 ─────┘                  │
+                                          ├─ pattern：extractWithPatterns（LLM なし）
+                                          └─ llm：renderPrompt → LlmProvider.generate → JSON 解析
+                                                  → checkJsonSchema → fromLlmOutput → scoreCase
+```
+
+- `LlmProvider` は推論の接続の共通の形です。`OllamaProvider` は Ollama のローカル API を fetch で呼び、ループバック以外のアドレスには既定で接続しません。失敗は例外にせず、段階（http / api / timeout）付きで返します。
+- プロンプトは、方式のテンプレート・ルールの事実の定義・利用者の原文だけから組み立てます。評価ケースの期待値はプロンプトに入りません。
+- 構造化出力は、Ollama がスキーマで制約していても、`checkJsonSchema` で独立に検査します。検査できないキーワードを含むスキーマは、読み込みの時点で拒否します。
+- コールド・ウォームは、試行の直前に読み込まれているモデル（`/api/ps`）で判定します。
+
 ## 4. 今後の構成（予定）
 
 | Phase | 追加するもの | 置き場所 |
@@ -121,7 +137,7 @@ BenchmarkQuestion ── required_evidence[] ───────────�
 | 1 | 原典の取得・ハッシュ計算の補助 | `src/ingest/`, `scripts/` |
 | 2 | SQLite FTS5 による全文検索、地域・時点フィルター、検索 CLI | `src/retrieval/` |
 | 3 | nodes/edges テーブルと再帰 CTE による関係探索（ルール評価器は Step 1 で実装済み） | `src/graph/` |
-| 4 | Ollama などの推論アダプタ、ベクトル検索 | `src/providers/` |
-| 4〜5 | 比較試験の実行と記録（JSONL） | `src/evaluation/`, `results/` |
+| 4 | ベクトル検索（推論の接続は Step 4 で実装済み） | `src/retrieval/` |
+| 4〜5 | 検索・最終回答の比較試験（抽出の評価基盤は Step 4 で実装済み） | `src/benchmark/`, `results/` |
 
 SQLite の日本語全文検索は、トークナイザ（trigram など）と部分一致を実測してから方式を決めます。
