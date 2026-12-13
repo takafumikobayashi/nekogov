@@ -1,0 +1,14 @@
+{
+  "model": "qwen3.5:0.8b",
+  "created_at": "2026-12-13T03:56:29.63266Z",
+  "response": "質問への回答：\n根拠となる資料の記載：\n「助成上限」は「1世帯につき年度内2匹まで」と明記されています。この条件に基づき、今年度既に2匹を受け取ったため、来週3匹目の猫も対象外となります。",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 1654615000,
+  "load_duration": 1608250,
+  "prompt_eval_count": 269,
+  "prompt_eval_cached_count": 265,
+  "prompt_eval_duration": 292246334,
+  "eval_count": 60,
+  "eval_duration": 1351490583
+}

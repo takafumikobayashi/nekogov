@@ -1,0 +1,52 @@
+{
+  "nodes": [
+    {
+      "id": "program",
+      "type": "Program",
+      "name": "猫の不妊・去勢手術費助成制度"
+    },
+    {
+      "id": "limit",
+      "type": "Limit",
+      "name": "助成上限"
+    },
+    {
+      "id": "scope",
+      "type": "Scope",
+      "value": "世帯"
+    },
+    {
+      "id": "period",
+      "type": "Period",
+      "value": "年度"
+    },
+    {
+      "id": "count",
+      "type": "Count",
+      "value": 2,
+      "unit": "匹"
+    }
+  ],
+  "edges": [
+    {
+      "from": "program",
+      "to": "limit",
+      "type": "HAS_LIMIT"
+    },
+    {
+      "from": "limit",
+      "to": "scope",
+      "type": "HAS_SCOPE"
+    },
+    {
+      "from": "limit",
+      "to": "period",
+      "type": "HAS_PERIOD"
+    },
+    {
+      "from": "limit",
+      "to": "count",
+      "type": "HAS_COUNT"
+    }
+  ]
+}

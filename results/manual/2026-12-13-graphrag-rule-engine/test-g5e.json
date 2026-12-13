@@ -1,0 +1,31 @@
+{
+    "model": "qwen3.5:0.8b",
+    "prompt": "以下の文章から頭数の情報だけを抽出してください。制度の適用可否は判断しないでください。記載されていない情報はnullとしてください。\n\n【対象文章】\n市内に住んでいます。今年度、同じ世帯ですでに1匹の猫の不妊・去勢手術費の助成を受けました。来週、2匹目の猫の不妊手術を受ける予定ですが、この猫も助成の対象になりますか？",
+    "stream": false,
+    "think": false,
+    "format": {
+      "type": "object",
+      "properties": {
+        "alreadySubsidizedCount": {
+          "type": ["integer", "null"],
+          "minimum": 0,
+          "description": "今年度すでに助成を受けた頭数"
+        },
+        "requestedCount": {
+          "type": ["integer", "null"],
+          "minimum": 1,
+          "description": "今回新たに助成を希望する頭数。何匹目という順序ではなく、今回の申請数量"
+        }
+      },
+      "required": [
+        "alreadySubsidizedCount",
+        "requestedCount"
+      ],
+      "additionalProperties": false
+    },
+    "options": {
+      "temperature": 0,
+      "num_predict": 256,
+      "num_ctx": 2048
+    }
+}

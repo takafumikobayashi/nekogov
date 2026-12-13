@@ -1,0 +1,39 @@
+{
+  "model": "qwen3.5:0.8b",
+  "prompt": "以下の文章から2種類の情報を探し、該当する文の番号を回答してください。\nalreadySubsidizedSentenceId：今年度すでに助成を受けた状況が書かれた文の番号。\nrequestedSentenceId：今回新たに手術を受ける予定の猫について書かれた文の番号。\n該当する文が存在しない場合のみnullとしてください。\n\n1: 市内に住んでいます。\n2: 今年度、同じ世帯ですでに1匹の猫の不妊・去勢手術費の助成を受けました。\n3: 来週、2匹目の猫の不妊手術を受ける予定ですが、この猫も助成の対象になりますか？",
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "alreadySubsidizedSentenceId": {
+        "enum": [
+          1,
+          2,
+          3,
+          null
+        ],
+        "description": "今年度の助成済み頭数について記載された文の番号"
+      },
+      "requestedSentenceId": {
+        "enum": [
+          1,
+          2,
+          3,
+          null
+        ],
+        "description": "今回新たに助成を希望する猫について記載された文の番号"
+      }
+    },
+    "required": [
+      "alreadySubsidizedSentenceId",
+      "requestedSentenceId"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "num_predict": 256,
+    "num_ctx": 2048
+  }
+}

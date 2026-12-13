@@ -1,0 +1,14 @@
+{
+  "model": "qwen3.5:0.8b",
+  "created_at": "2026-12-13T04:26:11.933627Z",
+  "response": "{\n\"alreadySubsidizedText\": \"市内に住んでいます。今年度、同じ世帯ですでに1匹の猫の不妊・去勢手術費の助成を受けました。来週、2匹目の猫の不妊手術を受ける予定ですが、この猫も助成の対象になりますか？\"\n,\n\"requestedText\": \"市内に住んでいます。今年度、同じ世帯ですでに1匹の猫の不妊・去勢手術費の助成を受けました。来週、2匹目の猫の不妊手術を受ける予定ですが、この猫も助成の対象になりますか？\"\n}",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 3331309416,
+  "load_duration": 37758083,
+  "prompt_eval_count": 108,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 202609249,
+  "eval_count": 138,
+  "eval_duration": 3069353917
+}

@@ -1,0 +1,35 @@
+{
+  "model": "qwen3.5:0.8b",
+  "prompt": "以下の対象文章から該当する箇所を原文のまま引用してください。数値への変換、要約、推測は禁止します。該当する記載がなければnullとしてください。\n\n【対象文章】\n市内に住んでいます。今年度、同じ世帯ですでに1匹の猫の不妊・去勢手術費の助成を受けました。来週、2匹目の猫の不妊手術を受ける予定ですが、この猫も助成の対象になりますか？",
+  "stream": false,
+  "think": false,
+  "format": {
+    "type": "object",
+    "properties": {
+      "alreadySubsidizedText": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "今年度すでに助成を受けた状況の原文"
+      },
+      "requestedText": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "今回新たに申請する猫に関する原文"
+      }
+    },
+    "required": [
+      "alreadySubsidizedText",
+      "requestedText"
+    ],
+    "additionalProperties": false
+  },
+  "options": {
+    "temperature": 0,
+    "num_predict": 256,
+    "num_ctx": 2048
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "model": "qwen3.5:0.8b",
+  "created_at": "2026-12-13T04:29:15.156195Z",
+  "response": "{\n\"alreadySubsidizedSentenceId\": 2,\n\"requestedSentenceId\": null\n}",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 847022959,
+  "load_duration": 32895125,
+  "prompt_eval_count": 148,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 239386458,
+  "eval_count": 22,
+  "eval_duration": 548096417
+}

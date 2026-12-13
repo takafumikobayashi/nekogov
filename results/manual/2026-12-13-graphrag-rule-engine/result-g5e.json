@@ -1,0 +1,14 @@
+{
+  "model": "qwen3.5:0.8b",
+  "created_at": "2026-12-13T04:19:37.098779Z",
+  "response": "{\"alreadySubsidizedCount\": 1, \"requestedCount\": 2}",
+  "done": true,
+  "done_reason": "stop",
+  "total_duration": 3748984958,
+  "load_duration": 1867869750,
+  "prompt_eval_count": 97,
+  "prompt_eval_cached_count": 0,
+  "prompt_eval_duration": 1078096292,
+  "eval_count": 28,
+  "eval_duration": 775473833
+}
