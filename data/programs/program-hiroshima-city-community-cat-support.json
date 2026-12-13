@@ -1,0 +1,219 @@
+{
+  "id": "program-hiroshima-city-community-cat-support",
+  "name": "広島市 地域猫活動支援事業",
+  "category": "community_cat",
+  "jurisdiction_code": "341002",
+  "administering_agency": "広島市動物愛護センター（健康福祉局）",
+  "summary": "広島市内で地域猫活動を継続的に行う町内会・自治会等またはグループに対し、広島市動物愛護センターが合意形成の支援、助言、職員の派遣、地域猫の不妊去勢手術の実施（捕獲・搬送を除く）、ボランティアの紹介を行う。支援を受けるには、活動団体の代表者がセンターに申請し、承認を受ける。",
+  "target": [
+    {
+      "text": "広島市内の町内会・自治会等",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-city-community-cat-yoryo",
+          "locator": "3 地域猫活動の支援の対象",
+          "quote": "広島市内の町内会・自治会等及び同一世帯ではない２人以上の成人が含まれているグループ（以下「活動団体」という。）を対象に支援する"
+        }
+      ]
+    },
+    {
+      "text": "同一世帯ではない2人以上の成人を含むグループ。代表者および代表者を含む構成員の半数以上が市内に在住または在勤し、代表者および構成員の1人以上が活動地域に居住または在勤していること",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-city-community-cat-yoryo",
+          "locator": "3 地域猫活動の支援の対象（なお書き）",
+          "quote": "グループの場合は、代表者及び代表者を含む構成員の半数以上は、市内に在住又は在勤し、代表者及び構成員の１人以上は活動地域に居住又は在勤しているものとする"
+        },
+        {
+          "document_id": "doc-hiroshima-city-community-cat-guideline",
+          "locator": "1-② 申請手続き：申請者がグループの場合 【グループの要件】"
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "text": "原則として、要領3の⑴〜⑻の活動（活動地域の範囲の明確化と管理する猫の把握、エサやり・トイレの場所の所有者等の承諾、地域の合意形成、地域への周知、適正な管理と苦情処理、計画的な TNR、飼い猫の適正飼養の啓発、翌年度5月末日までの活動報告）を継続的に実施できること",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-city-community-cat-yoryo",
+          "locator": "3 地域猫活動の支援の対象 ⑴〜⑻",
+          "quote": "原則として次の活動を継続的に実施できる"
+        }
+      ]
+    },
+    {
+      "text": "動物病院での不妊去勢手術の支援は、1申請につき年度あたり最大30頭まで。手術対象の猫全頭の写真を申請書類に添付する",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-city-community-cat-guideline",
+          "locator": "2 動物病院における不妊去勢手術支援申請 【申請の条件】",
+          "quote": "不妊去勢手術の支援対象となる猫の頭数は、１申請につき、年度あたり最大３０頭まで"
+        }
+      ]
+    },
+    {
+      "text": "地域猫活動支援の承認は無期限で有効。動物病院での不妊去勢手術支援の承認は、申請した年度の末日（3月31日）まで有効（令和7年度から）",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-city-community-cat-guideline",
+          "locator": "1-② 6 活動支援承認書の交付／2-2 不妊去勢手術支援承認通知書の交付",
+          "quote": "不妊去勢手術支援申請の承認は年度の末日（３月３１日）まで有効です。"
+        },
+        {
+          "document_id": "doc-hiroshima-city-community-cat-page",
+          "locator": "令和7年度からの変更事項について【動物病院での手術】 不妊去勢手術支援承認期間について"
+        }
+      ]
+    },
+    {
+      "text": "年度の途中で追加した手術対象の猫は、動物病院ではなく動物愛護センターで手術する。猫を追加するには申請事項変更届と猫の写真を提出する",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-city-community-cat-application",
+          "locator": "地域猫活動支援申請事項変更届",
+          "quote": "年度途中で追加した猫については、センターで手術を行います。"
+        },
+        {
+          "document_id": "doc-hiroshima-city-community-cat-page",
+          "locator": "令和7年度からの変更事項について 年度途中で追加された手術対象猫の手術実施場所"
+        }
+      ]
+    },
+    {
+      "text": "令和4年6月14日以前に申請があった町内会等は、従来どおり動物愛護センターで手術を行う",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-city-community-cat-page",
+          "locator": "令和7年度からの変更事項について【動物病院での手術】",
+          "quote": "令和4年6月14日以前に申請があった町内会等では、今後も従来どおり動物愛護センターで手術を実施します。"
+        }
+      ]
+    },
+    {
+      "text": "令和4年4月1日施行の改正前に承認を受けた町内会・自治会等には、申請・承認の規定（5⑴⑵）について従前の例による",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-city-community-cat-yoryo",
+          "locator": "附則（令和4年4月1日施行） 2",
+          "quote": "この改正前に、現に承認を受けた町内会・自治会等については、５(1)及び⑵の規定は、従前の例による。"
+        }
+      ]
+    }
+  ],
+  "benefits": [
+    {
+      "text": "地域の合意形成の支援（役員会・説明会等への職員の派遣）、具体的な方法の助言と啓発資料の提供、現地調査への職員の派遣、地域猫の手術の実施（猫の捕獲と搬送を除く）、ボランティアの紹介",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-city-community-cat-yoryo",
+          "locator": "4 地域猫活動の支援の内容 ⑴〜⑸",
+          "quote": "地域猫の手術の実施（猫の捕獲及び搬送を除く。実施方法の詳細は別に定める。）"
+        }
+      ]
+    },
+    {
+      "text": "捕獲器の貸し出し",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-city-community-cat-page",
+          "locator": "動物愛護センターが行っている支援について"
+        },
+        {
+          "document_id": "doc-hiroshima-city-community-cat-guideline",
+          "locator": "3 地域猫活動の具体的方法 1 捕獲器の借り出し・手術日等の調整"
+        }
+      ]
+    }
+  ],
+  "procedure": [
+    {
+      "order": 1,
+      "text": "活動団体の代表者が、地域猫活動支援申請書（様式1）に実施計画書と活動地域の地図などを添えてセンターに提出する",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-city-community-cat-yoryo",
+          "locator": "5 支援の申請・承認及び取消 ⑴、別表"
+        },
+        {
+          "document_id": "doc-hiroshima-city-community-cat-application",
+          "locator": "申請書類"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "text": "センター所長が活動内容を確認して承認を決定し、地域猫活動支援承認書を交付する（書類に問題がなければ申請後1週間程度）",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-city-community-cat-yoryo",
+          "locator": "5 支援の申請・承認及び取消 ⑵"
+        },
+        {
+          "document_id": "doc-hiroshima-city-community-cat-application",
+          "locator": "1．申請手続きの流れ （2）"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "text": "手術を行う動物病院が決まったら、動物病院と連絡を取り、手術の予約を調整する。手術後は猫を元の場所に戻す",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-city-community-cat-application",
+          "locator": "1．申請手続きの流れ （3）（4）"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "text": "3月末までに、翌年度に手術する猫について不妊去勢手術支援承認申請書と対象猫一覧表を提出する",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-city-community-cat-application",
+          "locator": "不妊去勢手術対象猫の更新（毎年3月末までに）"
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "text": "翌年度の5月末までに活動報告書を提出する",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-city-community-cat-yoryo",
+          "locator": "3 ⑻"
+        },
+        {
+          "document_id": "doc-hiroshima-city-community-cat-application",
+          "locator": "地域猫活動報告"
+        }
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "name": "広島市動物愛護センター",
+      "department": "健康福祉局",
+      "url": "https://www.city.hiroshima.lg.jp/living/pet-doubutsu/1021301/1036199.html",
+      "phone": "082-243-6058",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-city-community-cat-application",
+          "locator": "このページに関するお問い合わせ"
+        }
+      ]
+    }
+  ],
+  "fiscal_year": null,
+  "effective_from": "2025-02-01",
+  "effective_to": null,
+  "evidence": [
+    {
+      "document_id": "doc-hiroshima-city-community-cat-yoryo",
+      "locator": "全体（令和7年2月1日施行の附則まで）"
+    }
+  ],
+  "review_status": "ai_candidate",
+  "last_checked_at": null,
+  "notes": "Claude が原典から抽出した候補。人が原典と照合するまで案内に使わない。手術の実施方法の詳細は要領では「別に定める」とされ、その文書は公開ページで見つけていない。ガイドラインはグループへの拡大を令和4年6月からとし、要領の附則（令和4年4月1日施行）と日付が異なる。"
+}

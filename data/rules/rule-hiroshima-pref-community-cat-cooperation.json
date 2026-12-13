@@ -1,0 +1,122 @@
+{
+  "id": "rule-hiroshima-pref-community-cat-cooperation",
+  "program_id": "program-hiroshima-pref-community-cat-cooperation",
+  "description": "広島県 地域猫活動への協力（協力要請）の対象になるか",
+  "facts": [
+    {
+      "name": "activity_area_in_hiroshima_prefecture",
+      "description": "活動地域が広島県内にある",
+      "type": "boolean"
+    },
+    {
+      "name": "activity_area_municipality_code",
+      "description": "活動地域の市町の全国地方公共団体コード（6桁）",
+      "type": "string"
+    },
+    {
+      "name": "applicant_type",
+      "description": "申請者の種類。neighborhood_association：町内会・自治会等、group：町内会等ではない有志のグループ、individual：個人、other：その他（マンション管理組合など）",
+      "type": "string",
+      "enum": [
+        "neighborhood_association",
+        "group",
+        "individual",
+        "other"
+      ]
+    },
+    {
+      "name": "meets_cooperation_criteria",
+      "description": "地域猫活動協力基準（別表1〜7）を満たす活動を行う",
+      "type": "boolean"
+    }
+  ],
+  "eligibility": {
+    "all": [
+      {
+        "id": "area-in-prefecture",
+        "description": "活動地域が広島県内",
+        "fact": "activity_area_in_hiroshima_prefecture",
+        "op": "eq",
+        "value": true,
+        "evidence": [
+          {
+            "document_id": "doc-hiroshima-pref-community-cat-application",
+            "locator": "地域猫活動の支援制度を利用するには",
+            "quote": "（広島市、呉市及び福山市を除く。以下同じ。）"
+          }
+        ]
+      },
+      {
+        "id": "area-not-excluded-city",
+        "description": "広島市・呉市・福山市ではない",
+        "fact": "activity_area_municipality_code",
+        "op": "not_in",
+        "value": [
+          "341002",
+          "342025",
+          "342076"
+        ],
+        "evidence": [
+          {
+            "document_id": "doc-hiroshima-pref-community-cat-application",
+            "locator": "地域猫活動の支援制度を利用するには",
+            "quote": "（広島市、呉市及び福山市を除く。以下同じ。）"
+          }
+        ]
+      },
+      {
+        "id": "applicant-association",
+        "description": "申請者が町内会・自治会等",
+        "fact": "applicant_type",
+        "op": "eq",
+        "value": "neighborhood_association",
+        "evidence": [
+          {
+            "document_id": "doc-hiroshima-pref-community-cat-application",
+            "locator": "地域猫活動の支援制度を利用するには"
+          }
+        ]
+      },
+      {
+        "id": "meets-criteria",
+        "description": "地域猫活動協力基準を満たす",
+        "fact": "meets_cooperation_criteria",
+        "op": "eq",
+        "value": true,
+        "evidence": [
+          {
+            "document_id": "doc-hiroshima-pref-community-cat-criteria",
+            "locator": "別表 地域猫活動協力基準"
+          }
+        ]
+      }
+    ]
+  },
+  "manual_review_when": [
+    {
+      "id": "applicant-not-association",
+      "description": "町内会・自治会等ではないグループやその他の団体（「等」に含まれるかはセンターの判断）",
+      "fact": "applicant_type",
+      "op": "in",
+      "value": [
+        "group",
+        "other"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-pref-community-cat-application",
+          "locator": "地域猫活動の支援制度を利用するには"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "document_id": "doc-hiroshima-pref-community-cat-application",
+      "locator": "地域猫活動の支援制度を利用するには"
+    }
+  ],
+  "effective_from": null,
+  "effective_to": null,
+  "review_status": "ai_candidate"
+}

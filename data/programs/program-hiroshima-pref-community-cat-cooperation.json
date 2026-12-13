@@ -1,0 +1,117 @@
+{
+  "id": "program-hiroshima-pref-community-cat-cooperation",
+  "name": "広島県 地域猫活動への協力（地域猫活動協力要請）",
+  "category": "community_cat",
+  "jurisdiction_code": "340006",
+  "administering_agency": "広島県動物愛護センター",
+  "summary": "広島県内（広島市・呉市・福山市を除く）で「地域猫活動協力基準」を満たす地域猫活動を行おうとする町内会・自治会等に対し、広島県動物愛護センターが説明、活動ルール作りの協力、現地調査と助言、資料の提供などを行う。自治会長等が地域猫活動協力要請書を提出し、承認を受ける。無料の不妊去勢手術（別制度）を受けるには、この承認が前提になる。",
+  "target": [
+    {
+      "text": "地域猫活動協力基準を満たした地域猫活動を行おうとする町内会・自治会等（広島市・呉市・福山市を除く）。手続きは自治会長等が行う",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-pref-community-cat-application",
+          "locator": "地域猫活動の支援制度を利用するには",
+          "quote": "町内会・自治会等（広島市、呉市及び福山市を除く。以下同じ。）に対して、必要な協力を行います。"
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "text": "地域猫活動協力基準（地域での合意と周知、飼い猫の適正飼育の啓発、エサ場・トイレ・担当者と手術等の費用の確保、所有者がいないことの確認、毎日の飼育管理、捕獲・手術・耳カット・元の場所に戻す、管理の継続）を満たすこと",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-pref-community-cat-criteria",
+          "locator": "別表 地域猫活動協力基準 1〜7"
+        }
+      ]
+    },
+    {
+      "text": "書類を提出する前に、必ず動物愛護センターに連絡（事前相談）する",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-pref-community-cat-application",
+          "locator": "２ 地域猫活動の協力要請について（注）"
+        },
+        {
+          "document_id": "doc-hiroshima-pref-procedure-flow",
+          "locator": "センターに事前相談"
+        }
+      ]
+    }
+  ],
+  "benefits": [
+    {
+      "text": "地域猫活動に関する説明と説明会等での補助、活動ルール作りへの協力、現地調査と必要な指導・助言、捕獲方法の助言、回覧用チラシなど資料の提供",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-pref-center-cooperation",
+          "locator": "（1）（2）（4）（5）"
+        }
+      ]
+    }
+  ],
+  "procedure": [
+    {
+      "order": 1,
+      "text": "動物愛護センターに事前相談する",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-pref-procedure-flow",
+          "locator": "センターに事前相談"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "text": "地域猫活動協力要請書（別記様式第1号）に、構成員一覧表、管理している猫の一覧と写真添付票、活動地域の地図を添えて提出する",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-pref-community-cat-application",
+          "locator": "２ 地域猫活動の協力要請について（様式第1号〜第4号）"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "text": "センターが現地確認と審査を行い、承認後に「地域猫活動への協力承認通知書」を自治会長等に交付する",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-pref-procedure-flow",
+          "locator": "現地確認・審査・協力承認通知書の交付"
+        }
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "name": "広島県動物愛護センター",
+      "department": null,
+      "url": "https://www.pref.hiroshima.lg.jp/site/apc/tiikinekokatudou3.html",
+      "phone": "0848-60-8511",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-pref-community-cat-approved",
+          "locator": "このページに関するお問い合わせ先"
+        }
+      ]
+    }
+  ],
+  "fiscal_year": null,
+  "effective_from": null,
+  "effective_to": null,
+  "evidence": [
+    {
+      "document_id": "doc-hiroshima-pref-community-cat-application",
+      "locator": "地域猫活動の支援制度を利用するには／２ 地域猫活動の協力要請について"
+    },
+    {
+      "document_id": "doc-hiroshima-pref-community-cat-criteria",
+      "locator": "別表 地域猫活動協力基準"
+    }
+  ],
+  "review_status": "ai_candidate",
+  "last_checked_at": null,
+  "notes": "Claude が原典から抽出した候補。人が原典と照合するまで案内に使わない。根拠となる「広島県動物愛護センター地域猫活動協力実施要領」の本体は公開ページで見つけておらず、施行日は不明（null）。"
+}

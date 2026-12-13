@@ -1,0 +1,142 @@
+{
+  "id": "rule-hiroshima-pref-community-cat-surgery-r8",
+  "program_id": "program-hiroshima-pref-community-cat-surgery-r8",
+  "description": "広島県 地域猫活動に係る不妊去勢手術実施制度（無料）で、その猫の手術を受けられるか（令和8年度）。手術の場所（動物病院かセンターか）と予約の空きは判定しない",
+  "facts": [
+    {
+      "name": "activity_area_in_hiroshima_prefecture",
+      "description": "活動地域が広島県内にある",
+      "type": "boolean"
+    },
+    {
+      "name": "activity_area_municipality_code",
+      "description": "活動地域の市町の全国地方公共団体コード（6桁）",
+      "type": "string"
+    },
+    {
+      "name": "applicant_type",
+      "description": "申請者の種類。neighborhood_association：町内会・自治会等、group：町内会等ではない有志のグループ、individual：個人、other：その他（マンション管理組合など）",
+      "type": "string",
+      "enum": [
+        "neighborhood_association",
+        "group",
+        "individual",
+        "other"
+      ]
+    },
+    {
+      "name": "cooperation_request_approved",
+      "description": "地域猫活動協力要請の承認を受けている",
+      "type": "boolean"
+    },
+    {
+      "name": "cat_listed_in_surgery_application",
+      "description": "手術する猫が、手術協力申請の「管理している猫の一覧」に載っている（申請後に追加した猫ではない）",
+      "type": "boolean"
+    }
+  ],
+  "eligibility": {
+    "all": [
+      {
+        "id": "area-in-prefecture",
+        "description": "活動地域が広島県内",
+        "fact": "activity_area_in_hiroshima_prefecture",
+        "op": "eq",
+        "value": true,
+        "evidence": [
+          {
+            "document_id": "doc-hiroshima-pref-surgery-clinic-r8",
+            "locator": "【制度の概要】",
+            "quote": "広島県内（広島市、呉市及び福山市を除く。）"
+          }
+        ]
+      },
+      {
+        "id": "area-not-excluded-city",
+        "description": "広島市・呉市・福山市ではない",
+        "fact": "activity_area_municipality_code",
+        "op": "not_in",
+        "value": [
+          "341002",
+          "342025",
+          "342076"
+        ],
+        "evidence": [
+          {
+            "document_id": "doc-hiroshima-pref-surgery-clinic-r8",
+            "locator": "【制度の概要】",
+            "quote": "広島県内（広島市、呉市及び福山市を除く。）"
+          }
+        ]
+      },
+      {
+        "id": "applicant-association",
+        "description": "申請者が町内会・自治会等",
+        "fact": "applicant_type",
+        "op": "eq",
+        "value": "neighborhood_association",
+        "evidence": [
+          {
+            "document_id": "doc-hiroshima-pref-community-cat-application",
+            "locator": "３ 地域猫活動に係る不妊去勢手術実施制度（無料）について"
+          }
+        ]
+      },
+      {
+        "id": "cooperation-approved",
+        "description": "事前に地域猫活動協力要請の承認を受けている",
+        "fact": "cooperation_request_approved",
+        "op": "eq",
+        "value": true,
+        "evidence": [
+          {
+            "document_id": "doc-hiroshima-pref-community-cat-application",
+            "locator": "３ 地域猫活動に係る不妊去勢手術実施制度（無料）について",
+            "quote": "事前に地域猫活動協力要請の手続きを行った上で"
+          }
+        ]
+      },
+      {
+        "id": "cat-listed",
+        "description": "申請時の一覧に載っている猫（追加はできない）",
+        "fact": "cat_listed_in_surgery_application",
+        "op": "eq",
+        "value": true,
+        "evidence": [
+          {
+            "document_id": "doc-hiroshima-pref-community-cat-application",
+            "locator": "２ 地域猫活動の協力要請について（管理している猫の一覧の注記）",
+            "quote": "不妊去勢手術実施制度（無料）に係る猫の追加はできません"
+          }
+        ]
+      }
+    ]
+  },
+  "manual_review_when": [
+    {
+      "id": "applicant-not-association",
+      "description": "町内会・自治会等ではないグループやその他の団体（「等」に含まれるかはセンターの判断）",
+      "fact": "applicant_type",
+      "op": "in",
+      "value": [
+        "group",
+        "other"
+      ],
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-pref-community-cat-application",
+          "locator": "地域猫活動の支援制度を利用するには"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "document_id": "doc-hiroshima-pref-surgery-clinic-r8",
+      "locator": "【制度の概要】"
+    }
+  ],
+  "effective_from": "2026-04-01",
+  "effective_to": null,
+  "review_status": "ai_candidate"
+}

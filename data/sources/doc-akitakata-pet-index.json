@@ -1,0 +1,19 @@
+{
+  "document_id": "doc-akitakata-pet-index",
+  "title": "ペット",
+  "source_url": "https://www.akitakata.jp/ja/shimin/kurashi-kankyou/shimin_pet/",
+  "publisher": "安芸高田市",
+  "jurisdiction_code": "342149",
+  "document_type": "webpage",
+  "retrieved_at": "2026-12-13T14:45:03+09:00",
+  "published_at": null,
+  "effective_from": null,
+  "effective_to": null,
+  "version": "2026年08月24日更新",
+  "content_hash": "sha256:4432ecca22e29d51e6c1220ce253d83a65e034954c74bca93e85aff1beb03358",
+  "license_status": "unknown",
+  "review_status": "unverified",
+  "supersedes": null,
+  "local_text_path": null,
+  "notes": "ペットの案内ページの一覧。猫の不妊去勢手術の助成や地域猫活動の支援は掲載されていない（確認した範囲）。 利用条件：安芸高田市の公式サイトで著作権・利用条件のページを見つけられなかった（サイトマップを確認、2026-12-13）。利用条件は未確認のため本文は再配布しない。"
+}

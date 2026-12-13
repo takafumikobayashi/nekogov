@@ -1,0 +1,19 @@
+{
+  "document_id": "doc-hiroshima-pref-procedure-flow",
+  "title": "地域猫活動の手続きの流れ",
+  "source_url": "https://www.pref.hiroshima.lg.jp/uploaded/attachment/666679.pdf",
+  "publisher": "広島県動物愛護センター",
+  "jurisdiction_code": "340006",
+  "document_type": "other",
+  "retrieved_at": "2026-12-13T14:46:04+09:00",
+  "published_at": null,
+  "effective_from": null,
+  "effective_to": null,
+  "version": null,
+  "content_hash": "sha256:6274d121fd7b81eef865186b51bec42def9cd909cf2c8993a728e73e01ef53d8",
+  "license_status": "metadata_only",
+  "review_status": "unverified",
+  "supersedes": null,
+  "local_text_path": null,
+  "notes": "事前相談→協力要請→現地確認・審査→協力承認→手術協力申請→手術協力承認→手術の予約・実施→報告。レイアウトが2段組みのため、pdftotext の出力は行の対応を人が確認する必要がある。 利用条件：広島県ホームページの「このホームページについて」6 著作権について（https://www.pref.hiroshima.lg.jp/soshiki/19/1173052529569.html、2026-12-13 確認）は、私的利用・引用など著作権法上認められる場合を除き、許可のない複製・転載を禁止している。本文は再配布せず、要点と短い引用だけを記録する。"
+}

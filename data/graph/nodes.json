@@ -1,0 +1,405 @@
+[
+  {
+    "id": "node-jur-hiroshima-pref",
+    "type": "jurisdiction",
+    "label": "広島県",
+    "jurisdiction_code": "340006",
+    "evidence": [],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-jur-hiroshima-city",
+    "type": "jurisdiction",
+    "label": "広島市",
+    "jurisdiction_code": "341002",
+    "evidence": [],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-jur-kure-city",
+    "type": "jurisdiction",
+    "label": "呉市",
+    "jurisdiction_code": "342025",
+    "evidence": [],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-jur-fukuyama-city",
+    "type": "jurisdiction",
+    "label": "福山市",
+    "jurisdiction_code": "342076",
+    "evidence": [],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-jur-akitakata-city",
+    "type": "jurisdiction",
+    "label": "安芸高田市",
+    "jurisdiction_code": "342149",
+    "evidence": [],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-law-animal-welfare",
+    "type": "law",
+    "label": "動物の愛護及び管理に関する法律（昭和48年法律第105号）",
+    "evidence": [
+      {
+        "document_id": "doc-hiroshima-city-community-cat-yoryo",
+        "locator": "1 目的"
+      }
+    ],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-agency-hiroshima-city-center",
+    "type": "agency",
+    "label": "広島市動物愛護センター",
+    "evidence": [
+      {
+        "document_id": "doc-hiroshima-city-community-cat-yoryo",
+        "locator": "3 地域猫活動の支援の対象"
+      }
+    ],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-agency-hiroshima-pref-center",
+    "type": "agency",
+    "label": "広島県動物愛護センター",
+    "evidence": [
+      {
+        "document_id": "doc-hiroshima-pref-community-cat-application",
+        "locator": "このページに関するお問い合わせ先"
+      }
+    ],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-agency-hiroshima-vma",
+    "type": "agency",
+    "label": "広島県獣医師会（手術の委託先）",
+    "evidence": [
+      {
+        "document_id": "doc-hiroshima-pref-surgery-clinic-r8",
+        "locator": "【制度の概要】"
+      }
+    ],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-program-hiroshima-city-community-cat-support",
+    "type": "program",
+    "label": "広島市 地域猫活動支援事業",
+    "evidence": [
+      {
+        "document_id": "doc-hiroshima-city-community-cat-yoryo",
+        "locator": "全体"
+      }
+    ],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-program-hiroshima-pref-community-cat-cooperation",
+    "type": "program",
+    "label": "広島県 地域猫活動への協力（協力要請）",
+    "evidence": [
+      {
+        "document_id": "doc-hiroshima-pref-community-cat-application",
+        "locator": "地域猫活動の支援制度を利用するには"
+      }
+    ],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-program-hiroshima-pref-community-cat-surgery-r8",
+    "type": "program",
+    "label": "広島県 地域猫活動に係る不妊去勢手術実施制度（無料）令和8年度",
+    "evidence": [
+      {
+        "document_id": "doc-hiroshima-pref-surgery-clinic-r8",
+        "locator": "全体"
+      }
+    ],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-applicant-city-group",
+    "type": "applicant_class",
+    "label": "同一世帯ではない2人以上の成人を含むグループ（広島市）",
+    "evidence": [
+      {
+        "document_id": "doc-hiroshima-city-community-cat-yoryo",
+        "locator": "3 地域猫活動の支援の対象"
+      }
+    ],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-req-city-group-residence",
+    "type": "requirement",
+    "label": "グループの代表者と構成員の半数以上が市内在住・在勤、代表者および構成員の1人以上が活動地域に居住・在勤",
+    "evidence": [
+      {
+        "document_id": "doc-hiroshima-city-community-cat-yoryo",
+        "locator": "3 なお書き"
+      }
+    ],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-req-city-activities",
+    "type": "requirement",
+    "label": "要領3⑴〜⑻の活動を継続的に実施できる（原則）",
+    "evidence": [
+      {
+        "document_id": "doc-hiroshima-city-community-cat-yoryo",
+        "locator": "3 ⑴〜⑻"
+      }
+    ],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-req-pref-criteria",
+    "type": "requirement",
+    "label": "地域猫活動協力基準を満たす",
+    "evidence": [
+      {
+        "document_id": "doc-hiroshima-pref-community-cat-criteria",
+        "locator": "別表"
+      }
+    ],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-req-pref-no-cat-addition",
+    "type": "requirement",
+    "label": "無料手術の対象の猫は申請後に追加できない",
+    "evidence": [
+      {
+        "document_id": "doc-hiroshima-pref-community-cat-application",
+        "locator": "２ 管理している猫の一覧の注記"
+      }
+    ],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-req-pref-validity-5y",
+    "type": "requirement",
+    "label": "手術協力の有効期間は5年間",
+    "evidence": [
+      {
+        "document_id": "doc-hiroshima-pref-community-cat-application",
+        "locator": "３ 地域猫活動に係る不妊去勢手術実施制度（無料）について"
+      }
+    ],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-exc-city-transitional-r4",
+    "type": "exception",
+    "label": "令和4年4月1日の改正前に承認を受けた町内会・自治会等は、申請・承認（5⑴⑵）について従前の例による",
+    "evidence": [
+      {
+        "document_id": "doc-hiroshima-city-community-cat-yoryo",
+        "locator": "附則（令和4年4月1日施行）2"
+      }
+    ],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-exc-city-center-surgery-pre-2022-06-14",
+    "type": "exception",
+    "label": "令和4年6月14日以前に申請した町内会等は、従来どおりセンターで手術する",
+    "evidence": [
+      {
+        "document_id": "doc-hiroshima-city-community-cat-page",
+        "locator": "令和7年度からの変更事項について"
+      }
+    ],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-proc-pref-cooperation-request",
+    "type": "procedure",
+    "label": "地域猫活動協力要請書を提出し、協力承認を受ける",
+    "evidence": [
+      {
+        "document_id": "doc-hiroshima-pref-procedure-flow",
+        "locator": "「地域猫活動協力要請書」をセンターに提出"
+      }
+    ],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-proc-pref-surgery-application",
+    "type": "procedure",
+    "label": "不妊去勢手術協力申請書を提出し、手術協力承認を受ける",
+    "evidence": [
+      {
+        "document_id": "doc-hiroshima-pref-procedure-flow",
+        "locator": "「手術協力申請書」をセンターに提出"
+      }
+    ],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-proc-city-support-application",
+    "type": "procedure",
+    "label": "地域猫活動支援申請書を提出し、支援承認を受ける",
+    "evidence": [
+      {
+        "document_id": "doc-hiroshima-city-community-cat-yoryo",
+        "locator": "5 ⑴⑵"
+      }
+    ],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-proc-city-surgery-application",
+    "type": "procedure",
+    "label": "不妊去勢手術支援承認申請書と対象猫一覧表を提出する（翌年度分は3月末まで）",
+    "evidence": [
+      {
+        "document_id": "doc-hiroshima-city-community-cat-application",
+        "locator": "不妊去勢手術対象猫の更新"
+      }
+    ],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-doc-akitakata-cat-keeping",
+    "type": "document",
+    "label": "猫の飼い方",
+    "jurisdiction_code": "342149",
+    "document_id": "doc-akitakata-cat-keeping",
+    "evidence": [],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-doc-akitakata-pet-index",
+    "type": "document",
+    "label": "ペット",
+    "jurisdiction_code": "342149",
+    "document_id": "doc-akitakata-pet-index",
+    "evidence": [],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-doc-akitakata-stray-feeding",
+    "type": "document",
+    "label": "野良猫に餌を与えている方へ",
+    "jurisdiction_code": "342149",
+    "document_id": "doc-akitakata-stray-feeding",
+    "evidence": [],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-doc-hiroshima-city-community-cat-application",
+    "type": "document",
+    "label": "地域猫活動支援の申請について",
+    "jurisdiction_code": "341002",
+    "document_id": "doc-hiroshima-city-community-cat-application",
+    "evidence": [],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-doc-hiroshima-city-community-cat-guideline",
+    "type": "document",
+    "label": "広島市地域猫ガイドライン",
+    "jurisdiction_code": "341002",
+    "document_id": "doc-hiroshima-city-community-cat-guideline",
+    "evidence": [],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-doc-hiroshima-city-community-cat-page",
+    "type": "document",
+    "label": "地域猫活動をご存じですか？",
+    "jurisdiction_code": "341002",
+    "document_id": "doc-hiroshima-city-community-cat-page",
+    "evidence": [],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-doc-hiroshima-city-community-cat-yoryo",
+    "type": "document",
+    "label": "広島市地域猫活動支援事業実施要領",
+    "jurisdiction_code": "341002",
+    "document_id": "doc-hiroshima-city-community-cat-yoryo",
+    "evidence": [],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-doc-hiroshima-pref-center-cooperation",
+    "type": "document",
+    "label": "動物愛護センターが行う協力の内容",
+    "jurisdiction_code": "340006",
+    "document_id": "doc-hiroshima-pref-center-cooperation",
+    "evidence": [],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-doc-hiroshima-pref-community-cat-application",
+    "type": "document",
+    "label": "地域猫活動に係る申請について",
+    "jurisdiction_code": "340006",
+    "document_id": "doc-hiroshima-pref-community-cat-application",
+    "evidence": [],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-doc-hiroshima-pref-community-cat-approved",
+    "type": "document",
+    "label": "県の協力を受けて地域猫活動をされている方へ",
+    "jurisdiction_code": "340006",
+    "document_id": "doc-hiroshima-pref-community-cat-approved",
+    "evidence": [],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-doc-hiroshima-pref-community-cat-criteria",
+    "type": "document",
+    "label": "地域猫活動協力基準（広島県動物愛護センター地域猫活動協力実施要領 別表）",
+    "jurisdiction_code": "340006",
+    "document_id": "doc-hiroshima-pref-community-cat-criteria",
+    "evidence": [],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-doc-hiroshima-pref-community-cat-guideline",
+    "type": "document",
+    "label": "広島県地域猫活動ガイドライン",
+    "jurisdiction_code": "340006",
+    "document_id": "doc-hiroshima-pref-community-cat-guideline",
+    "evidence": [],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-doc-hiroshima-pref-procedure-flow",
+    "type": "document",
+    "label": "地域猫活動の手続きの流れ",
+    "jurisdiction_code": "340006",
+    "document_id": "doc-hiroshima-pref-procedure-flow",
+    "evidence": [],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-doc-hiroshima-pref-surgery-center-r8",
+    "type": "document",
+    "label": "地域猫活動に係る不妊去勢手術実施制度（無料）について（広島県動物愛護センターで実施の場合）",
+    "jurisdiction_code": "340006",
+    "document_id": "doc-hiroshima-pref-surgery-center-r8",
+    "evidence": [],
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "node-doc-hiroshima-pref-surgery-clinic-r8",
+    "type": "document",
+    "label": "地域猫活動に係る不妊去勢手術実施制度（無料）について（動物病院で実施の場合）",
+    "jurisdiction_code": "340006",
+    "document_id": "doc-hiroshima-pref-surgery-clinic-r8",
+    "evidence": [],
+    "review_status": "ai_candidate"
+  }
+]

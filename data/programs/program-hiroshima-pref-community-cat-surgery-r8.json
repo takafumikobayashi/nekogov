@@ -1,0 +1,204 @@
+{
+  "id": "program-hiroshima-pref-community-cat-surgery-r8",
+  "name": "広島県 地域猫活動に係る不妊去勢手術実施制度（無料）令和8年度",
+  "category": "spay_neuter",
+  "jurisdiction_code": "340006",
+  "administering_agency": "広島県動物愛護センター（手術は広島県獣医師会の委託を受けた動物病院または広島県動物愛護センター）",
+  "summary": "広島県内（広島市・呉市・福山市を除く）で地域猫活動協力基準に沿った地域猫活動を行う町内会・自治会等を対象に、地域猫の不妊去勢手術を無料で行う。事前に地域猫活動協力要請の承認を受けたうえで、手術協力申請書を提出する。手術協力の有効期間は5年間で、申請後に猫を追加することはできない。令和8年度の動物病院での実施頭数は500頭（先着順）。",
+  "target": [
+    {
+      "text": "広島県内（広島市・呉市・福山市を除く）で地域猫活動協力基準に則した地域猫活動を行う町内会・自治会等",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-pref-surgery-clinic-r8",
+          "locator": "【制度の概要】",
+          "quote": "広島県内（広島市、呉市及び福山市を除く。）で実施される「地域猫活動協力基準（地域猫活動協力要請書の別紙」に則した地域猫活動を対象に、無料で不妊去勢手術を実施する。"
+        }
+      ]
+    },
+    {
+      "text": "手術の対象は、地域猫として管理し、申請した一覧と写真で同一個体と確認できる猫（約4か月齢以上。センターで手術する場合の予約の案内による）",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-pref-surgery-clinic-r8",
+          "locator": "【不妊去勢手術の具体的な進め方】⑥"
+        },
+        {
+          "document_id": "doc-hiroshima-pref-community-cat-approved",
+          "locator": "広島県動物愛護センターでの手術実施について （４）",
+          "quote": "希望頭数（約4か月齢以上を対象とします）"
+        }
+      ]
+    }
+  ],
+  "conditions": [
+    {
+      "text": "事前に地域猫活動協力要請の手続きを行い、承認を受けていること",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-pref-community-cat-application",
+          "locator": "３ 地域猫活動に係る不妊去勢手術実施制度（無料）について",
+          "quote": "事前に地域猫活動協力要請の手続きを行った上で、「地域猫活動に係る不妊去勢手術協力申請書（別記様式第１号）」を提出してください。"
+        },
+        {
+          "document_id": "doc-hiroshima-pref-procedure-flow",
+          "locator": "「手術協力申請書」をセンターに提出 ①"
+        }
+      ]
+    },
+    {
+      "text": "手術協力の有効期間は5年間",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-pref-community-cat-application",
+          "locator": "３ 地域猫活動に係る不妊去勢手術実施制度（無料）について",
+          "quote": "手術協力の有効期間は5年間です。"
+        }
+      ]
+    },
+    {
+      "text": "無料の手術の対象となる猫は申請後に追加できない。地域で管理する猫の数を調べてから申請する",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-pref-community-cat-application",
+          "locator": "２ 地域猫活動の協力要請について（管理している猫の一覧の注記）",
+          "quote": "不妊去勢手術実施制度（無料）に係る猫の追加はできませんので、地域で管理する猫の数を調査してから申請してください。"
+        }
+      ]
+    },
+    {
+      "text": "令和8年度に動物病院で実施する頭数は500頭で、先着順に500頭に達した時点で終了する。年間頭数には制限がある",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-pref-surgery-clinic-r8",
+          "locator": "【制度の概要】",
+          "quote": "令和８年度実施頭数：５００頭（先着順で５００頭に達し次第終了）"
+        },
+        {
+          "document_id": "doc-hiroshima-pref-center-cooperation",
+          "locator": "（3）不妊去勢手術の実施"
+        }
+      ]
+    },
+    {
+      "text": "年度の途中で広島県獣医師会での手術頭数が委託上限に達した場合、それ以降は動物病院での手術支援を停止し、すべての承認地域について広島県動物愛護センターでだけ手術を続ける",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-pref-community-cat-approved",
+          "locator": "令和７年10月以前に不妊去勢手術の支援承認を受けた地域の方へ"
+        }
+      ]
+    },
+    {
+      "text": "広島県動物愛護センターでの手術は原則として水曜日と金曜日（1日4頭）。予約は手術希望日の2か月前から前日15時までに電話で行い、1地域につき週に2頭、最大6頭まで",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-pref-community-cat-approved",
+          "locator": "広島県動物愛護センターでの手術実施について （１）（２）",
+          "quote": "予約頭数は、1地域につき週に2頭、最大6頭までです。"
+        }
+      ]
+    }
+  ],
+  "benefits": [
+    {
+      "text": "地域猫の不妊去勢手術を無料で実施する（オスは右耳、メスは左耳の耳先をV字にカットする）。猫の捕獲・搬入と元の場所に戻すことは実施地区（町内会・自治会等）が行う",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-pref-surgery-clinic-r8",
+          "locator": "【関係者の役割】【不妊去勢手術の具体的な進め方】⑤〜⑦"
+        },
+        {
+          "document_id": "doc-hiroshima-pref-surgery-center-r8",
+          "locator": "【制度の概要】【不妊去勢手術の具体的な進め方】⑶〜⑸"
+        }
+      ]
+    }
+  ],
+  "procedure": [
+    {
+      "order": 1,
+      "text": "地域猫活動協力要請の承認を受ける（program-hiroshima-pref-community-cat-cooperation）",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-pref-procedure-flow",
+          "locator": "承認後、「地域猫活動への協力承認通知書」を自治会長等に交付"
+        }
+      ]
+    },
+    {
+      "order": 2,
+      "text": "地域猫活動に係る不妊去勢手術協力申請書（別記様式第1号）を、協力要請書の写しを添えてセンターに提出する",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-pref-procedure-flow",
+          "locator": "「手術協力申請書」をセンターに提出 ①②"
+        }
+      ]
+    },
+    {
+      "order": 3,
+      "text": "承認後、センターが「手術協力承認通知書」を自治会長等に交付し、手術を行う動物病院（またはセンター）を連絡する",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-pref-procedure-flow",
+          "locator": "承認後、「手術協力承認通知書」を自治会長等に交付／手術を実施する動物病院等を連絡"
+        }
+      ]
+    },
+    {
+      "order": 4,
+      "text": "動物病院（またはセンター）と手術の日程を調整し、決まったらセンターに連絡する。動物病院には承認通知書を提示し、管理している猫の一覧と写真添付票の写しを出す",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-pref-surgery-clinic-r8",
+          "locator": "【不妊去勢手術の具体的な進め方】④⑤"
+        }
+      ]
+    },
+    {
+      "order": 5,
+      "text": "手術後、猫を引き取って耳カットなどを撮影し、保護した場所に戻す。動物病院で手術した場合は、翌月10日までに手術実施報告書をセンターに提出する。全頭が終わったら手術完了報告書を提出する",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-pref-surgery-clinic-r8",
+          "locator": "【不妊去勢手術の具体的な進め方】⑦⑨⑫"
+        },
+        {
+          "document_id": "doc-hiroshima-pref-community-cat-approved",
+          "locator": "地域猫活動の各種手続きについて"
+        }
+      ]
+    }
+  ],
+  "contacts": [
+    {
+      "name": "広島県動物愛護センター",
+      "department": null,
+      "url": "https://www.pref.hiroshima.lg.jp/site/apc/tiikinekokatudou2.html",
+      "phone": "0848-60-8511",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-pref-community-cat-approved",
+          "locator": "（５）予約・変更・キャンセルの連絡先"
+        }
+      ]
+    }
+  ],
+  "fiscal_year": 2026,
+  "effective_from": "2026-04-01",
+  "effective_to": null,
+  "evidence": [
+    {
+      "document_id": "doc-hiroshima-pref-surgery-clinic-r8",
+      "locator": "全体（令和8年4月1日）"
+    },
+    {
+      "document_id": "doc-hiroshima-pref-community-cat-application",
+      "locator": "３ 地域猫活動に係る不妊去勢手術実施制度（無料）について"
+    }
+  ],
+  "review_status": "ai_candidate",
+  "last_checked_at": null,
+  "notes": "Claude が原典から抽出した候補。人が原典と照合するまで案内に使わない。年度ごとの頭数（500頭）があるため、令和8年度版として登録した。終了日は原典に書かれていないため null とした（fiscal_year で年度を示す）。令和7年11月1日に支援方法が変更されたが、変更前の制度の文書は取得していない。"
+}

@@ -1,0 +1,188 @@
+{
+  "id": "rule-hiroshima-city-community-cat-support",
+  "program_id": "program-hiroshima-city-community-cat-support",
+  "description": "広島市 地域猫活動支援事業の支援の対象になるか（要領3）。手術の頭数や手術の場所は判定しない",
+  "facts": [
+    {
+      "name": "activity_area_in_hiroshima_city",
+      "description": "活動地域が広島市内にある",
+      "type": "boolean"
+    },
+    {
+      "name": "applicant_type",
+      "description": "申請者の種類。neighborhood_association：町内会・自治会等、group：町内会等ではない有志のグループ、individual：個人、other：その他（マンション管理組合など）",
+      "type": "string",
+      "enum": [
+        "neighborhood_association",
+        "group",
+        "individual",
+        "other"
+      ]
+    },
+    {
+      "name": "group_has_two_adults_not_same_household",
+      "description": "（グループの場合）同一世帯ではない2人以上の成人が含まれている",
+      "type": "boolean"
+    },
+    {
+      "name": "group_representative_and_half_members_live_or_work_in_city",
+      "description": "（グループの場合）代表者と、代表者を含む構成員の半数以上が、広島市内に在住または在勤している",
+      "type": "boolean"
+    },
+    {
+      "name": "group_representative_and_member_live_or_work_in_area",
+      "description": "（グループの場合）代表者および構成員の1人以上が、活動地域に居住または在勤している（原文「代表者及び構成員の１人以上」）",
+      "type": "boolean"
+    },
+    {
+      "name": "can_continue_required_activities",
+      "description": "要領3の⑴〜⑻の活動（範囲の明確化と猫の把握、エサ場・トイレの承諾、合意形成、周知、管理と苦情処理、計画的な TNR、飼い猫の啓発、活動報告）を継続的に実施できる",
+      "type": "boolean"
+    }
+  ],
+  "eligibility": {
+    "all": [
+      {
+        "id": "area-in-city",
+        "description": "活動地域が広島市内",
+        "fact": "activity_area_in_hiroshima_city",
+        "op": "eq",
+        "value": true,
+        "evidence": [
+          {
+            "document_id": "doc-hiroshima-city-community-cat-yoryo",
+            "locator": "3 地域猫活動の支援の対象",
+            "quote": "広島市内の町内会・自治会等及び同一世帯ではない２人以上の成人が含まれているグループ"
+          }
+        ]
+      },
+      {
+        "any": [
+          {
+            "id": "applicant-neighborhood-association",
+            "description": "申請者が町内会・自治会等",
+            "fact": "applicant_type",
+            "op": "eq",
+            "value": "neighborhood_association",
+            "evidence": [
+              {
+                "document_id": "doc-hiroshima-city-community-cat-yoryo",
+                "locator": "3 地域猫活動の支援の対象"
+              }
+            ]
+          },
+          {
+            "all": [
+              {
+                "id": "applicant-group",
+                "description": "申請者がグループ",
+                "fact": "applicant_type",
+                "op": "eq",
+                "value": "group",
+                "evidence": [
+                  {
+                    "document_id": "doc-hiroshima-city-community-cat-yoryo",
+                    "locator": "3 地域猫活動の支援の対象"
+                  }
+                ]
+              },
+              {
+                "id": "group-two-adults",
+                "description": "同一世帯ではない2人以上の成人を含む",
+                "fact": "group_has_two_adults_not_same_household",
+                "op": "eq",
+                "value": true,
+                "evidence": [
+                  {
+                    "document_id": "doc-hiroshima-city-community-cat-yoryo",
+                    "locator": "3 地域猫活動の支援の対象"
+                  }
+                ]
+              },
+              {
+                "id": "group-city-residence",
+                "description": "代表者と構成員の半数以上が市内在住・在勤",
+                "fact": "group_representative_and_half_members_live_or_work_in_city",
+                "op": "eq",
+                "value": true,
+                "evidence": [
+                  {
+                    "document_id": "doc-hiroshima-city-community-cat-yoryo",
+                    "locator": "3 地域猫活動の支援の対象（なお書き）",
+                    "quote": "代表者及び代表者を含む構成員の半数以上は、市内に在住又は在勤し"
+                  }
+                ]
+              },
+              {
+                "id": "group-area-residence",
+                "description": "代表者および構成員の1人以上が活動地域に居住・在勤",
+                "fact": "group_representative_and_member_live_or_work_in_area",
+                "op": "eq",
+                "value": true,
+                "evidence": [
+                  {
+                    "document_id": "doc-hiroshima-city-community-cat-yoryo",
+                    "locator": "3 地域猫活動の支援の対象（なお書き）",
+                    "quote": "代表者及び構成員の１人以上は活動地域に居住又は在勤している"
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "required-activities",
+        "description": "要領3の⑴〜⑻の活動を継続的に実施できる",
+        "fact": "can_continue_required_activities",
+        "op": "eq",
+        "value": true,
+        "evidence": [
+          {
+            "document_id": "doc-hiroshima-city-community-cat-yoryo",
+            "locator": "3 地域猫活動の支援の対象 ⑴〜⑻",
+            "quote": "原則として次の活動を継続的に実施できる"
+          }
+        ]
+      }
+    ]
+  },
+  "manual_review_when": [
+    {
+      "id": "applicant-other",
+      "description": "町内会・自治会等にもグループにも当たるか分からない申請者（「等」に含まれるかはセンターの判断）",
+      "fact": "applicant_type",
+      "op": "eq",
+      "value": "other",
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-city-community-cat-yoryo",
+          "locator": "3 地域猫活動の支援の対象"
+        }
+      ]
+    },
+    {
+      "id": "required-activities-exception",
+      "description": "要領3は「原則として」としており、活動の一部ができない場合の扱いはセンターの判断",
+      "fact": "can_continue_required_activities",
+      "op": "eq",
+      "value": false,
+      "evidence": [
+        {
+          "document_id": "doc-hiroshima-city-community-cat-yoryo",
+          "locator": "3 地域猫活動の支援の対象",
+          "quote": "原則として"
+        }
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "document_id": "doc-hiroshima-city-community-cat-yoryo",
+      "locator": "3 地域猫活動の支援の対象"
+    }
+  ],
+  "effective_from": "2025-02-01",
+  "effective_to": null,
+  "review_status": "ai_candidate"
+}

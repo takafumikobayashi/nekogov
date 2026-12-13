@@ -1,0 +1,506 @@
+[
+  {
+    "id": "edge-hiroshima-001",
+    "from": "node-program-hiroshima-city-community-cat-support",
+    "type": "APPLIES_IN",
+    "to": "node-jur-hiroshima-city",
+    "evidence": {
+      "document_id": "doc-hiroshima-city-community-cat-yoryo",
+      "locator": "3 地域猫活動の支援の対象",
+      "quote": "広島市内の町内会・自治会等"
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "edge-hiroshima-002",
+    "from": "node-program-hiroshima-city-community-cat-support",
+    "type": "ADMINISTERED_BY",
+    "to": "node-agency-hiroshima-city-center",
+    "evidence": {
+      "document_id": "doc-hiroshima-city-community-cat-yoryo",
+      "locator": "3 地域猫活動の支援の対象"
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "edge-hiroshima-003",
+    "from": "node-program-hiroshima-city-community-cat-support",
+    "type": "GROUNDED_IN",
+    "to": "node-law-animal-welfare",
+    "evidence": {
+      "document_id": "doc-hiroshima-city-community-cat-yoryo",
+      "locator": "1 目的"
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "ai_candidate",
+    "note": "要領の目的が法の理念に基づくと述べている。法の特定の条項に基づく事業とは書かれていない"
+  },
+  {
+    "id": "edge-hiroshima-004",
+    "from": "node-program-hiroshima-city-community-cat-support",
+    "type": "REQUIRES",
+    "to": "node-req-city-activities",
+    "evidence": {
+      "document_id": "doc-hiroshima-city-community-cat-yoryo",
+      "locator": "3 ⑴〜⑻"
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "edge-hiroshima-005",
+    "from": "node-applicant-city-group",
+    "type": "REQUIRES",
+    "to": "node-req-city-group-residence",
+    "evidence": {
+      "document_id": "doc-hiroshima-city-community-cat-yoryo",
+      "locator": "3 なお書き"
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "edge-hiroshima-006",
+    "from": "node-program-hiroshima-city-community-cat-support",
+    "type": "REQUIRES",
+    "to": "node-proc-city-support-application",
+    "evidence": {
+      "document_id": "doc-hiroshima-city-community-cat-yoryo",
+      "locator": "5 ⑴"
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "edge-hiroshima-007",
+    "from": "node-proc-city-support-application",
+    "type": "PRECEDES",
+    "to": "node-proc-city-surgery-application",
+    "evidence": {
+      "document_id": "doc-hiroshima-city-community-cat-guideline",
+      "locator": "1 申請手続き → 2 動物病院における不妊去勢手術支援申請"
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "edge-hiroshima-008",
+    "from": "node-exc-city-transitional-r4",
+    "type": "EXCEPTION_TO",
+    "to": "node-program-hiroshima-city-community-cat-support",
+    "evidence": {
+      "document_id": "doc-hiroshima-city-community-cat-yoryo",
+      "locator": "附則（令和4年4月1日施行）2"
+    },
+    "effective_from": "2022-04-01",
+    "effective_to": null,
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "edge-hiroshima-009",
+    "from": "node-exc-city-center-surgery-pre-2022-06-14",
+    "type": "EXCEPTION_TO",
+    "to": "node-program-hiroshima-city-community-cat-support",
+    "evidence": {
+      "document_id": "doc-hiroshima-city-community-cat-page",
+      "locator": "令和7年度からの変更事項について"
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "edge-hiroshima-010",
+    "from": "node-program-hiroshima-pref-community-cat-cooperation",
+    "type": "APPLIES_IN",
+    "to": "node-jur-hiroshima-pref",
+    "evidence": {
+      "document_id": "doc-hiroshima-pref-community-cat-application",
+      "locator": "地域猫活動の支援制度を利用するには"
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "edge-hiroshima-011",
+    "from": "node-program-hiroshima-pref-community-cat-cooperation",
+    "type": "EXCLUDES",
+    "to": "node-jur-hiroshima-city",
+    "evidence": {
+      "document_id": "doc-hiroshima-pref-community-cat-application",
+      "locator": "地域猫活動の支援制度を利用するには",
+      "quote": "（広島市、呉市及び福山市を除く。以下同じ。）"
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "edge-hiroshima-012",
+    "from": "node-program-hiroshima-pref-community-cat-cooperation",
+    "type": "EXCLUDES",
+    "to": "node-jur-kure-city",
+    "evidence": {
+      "document_id": "doc-hiroshima-pref-community-cat-application",
+      "locator": "地域猫活動の支援制度を利用するには",
+      "quote": "（広島市、呉市及び福山市を除く。以下同じ。）"
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "edge-hiroshima-013",
+    "from": "node-program-hiroshima-pref-community-cat-cooperation",
+    "type": "EXCLUDES",
+    "to": "node-jur-fukuyama-city",
+    "evidence": {
+      "document_id": "doc-hiroshima-pref-community-cat-application",
+      "locator": "地域猫活動の支援制度を利用するには",
+      "quote": "（広島市、呉市及び福山市を除く。以下同じ。）"
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "edge-hiroshima-014",
+    "from": "node-program-hiroshima-pref-community-cat-cooperation",
+    "type": "ADMINISTERED_BY",
+    "to": "node-agency-hiroshima-pref-center",
+    "evidence": {
+      "document_id": "doc-hiroshima-pref-community-cat-application",
+      "locator": "地域猫活動の支援制度を利用するには"
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "edge-hiroshima-015",
+    "from": "node-program-hiroshima-pref-community-cat-surgery-r8",
+    "type": "APPLIES_IN",
+    "to": "node-jur-hiroshima-pref",
+    "evidence": {
+      "document_id": "doc-hiroshima-pref-community-cat-application",
+      "locator": "地域猫活動の支援制度を利用するには"
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "edge-hiroshima-016",
+    "from": "node-program-hiroshima-pref-community-cat-surgery-r8",
+    "type": "EXCLUDES",
+    "to": "node-jur-hiroshima-city",
+    "evidence": {
+      "document_id": "doc-hiroshima-pref-community-cat-application",
+      "locator": "地域猫活動の支援制度を利用するには",
+      "quote": "（広島市、呉市及び福山市を除く。以下同じ。）"
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "edge-hiroshima-017",
+    "from": "node-program-hiroshima-pref-community-cat-surgery-r8",
+    "type": "EXCLUDES",
+    "to": "node-jur-kure-city",
+    "evidence": {
+      "document_id": "doc-hiroshima-pref-community-cat-application",
+      "locator": "地域猫活動の支援制度を利用するには",
+      "quote": "（広島市、呉市及び福山市を除く。以下同じ。）"
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "edge-hiroshima-018",
+    "from": "node-program-hiroshima-pref-community-cat-surgery-r8",
+    "type": "EXCLUDES",
+    "to": "node-jur-fukuyama-city",
+    "evidence": {
+      "document_id": "doc-hiroshima-pref-community-cat-application",
+      "locator": "地域猫活動の支援制度を利用するには",
+      "quote": "（広島市、呉市及び福山市を除く。以下同じ。）"
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "edge-hiroshima-019",
+    "from": "node-program-hiroshima-pref-community-cat-surgery-r8",
+    "type": "ADMINISTERED_BY",
+    "to": "node-agency-hiroshima-pref-center",
+    "evidence": {
+      "document_id": "doc-hiroshima-pref-community-cat-application",
+      "locator": "地域猫活動の支援制度を利用するには"
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "edge-hiroshima-020",
+    "from": "node-program-hiroshima-pref-community-cat-surgery-r8",
+    "type": "ADMINISTERED_BY",
+    "to": "node-agency-hiroshima-vma",
+    "evidence": {
+      "document_id": "doc-hiroshima-pref-surgery-clinic-r8",
+      "locator": "【制度の概要】"
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "ai_candidate",
+    "note": "手術の実施を広島県獣医師会に委託（協働事業）"
+  },
+  {
+    "id": "edge-hiroshima-021",
+    "from": "node-program-hiroshima-pref-community-cat-cooperation",
+    "type": "REQUIRES",
+    "to": "node-req-pref-criteria",
+    "evidence": {
+      "document_id": "doc-hiroshima-pref-community-cat-application",
+      "locator": "地域猫活動の支援制度を利用するには"
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "edge-hiroshima-022",
+    "from": "node-program-hiroshima-pref-community-cat-cooperation",
+    "type": "REQUIRES",
+    "to": "node-proc-pref-cooperation-request",
+    "evidence": {
+      "document_id": "doc-hiroshima-pref-community-cat-application",
+      "locator": "２ 地域猫活動の協力要請について"
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "edge-hiroshima-023",
+    "from": "node-program-hiroshima-pref-community-cat-surgery-r8",
+    "type": "REQUIRES",
+    "to": "node-proc-pref-surgery-application",
+    "evidence": {
+      "document_id": "doc-hiroshima-pref-community-cat-application",
+      "locator": "３ 地域猫活動に係る不妊去勢手術実施制度（無料）について"
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "edge-hiroshima-024",
+    "from": "node-program-hiroshima-pref-community-cat-surgery-r8",
+    "type": "REQUIRES",
+    "to": "node-req-pref-no-cat-addition",
+    "evidence": {
+      "document_id": "doc-hiroshima-pref-community-cat-application",
+      "locator": "２ 管理している猫の一覧の注記"
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "edge-hiroshima-025",
+    "from": "node-program-hiroshima-pref-community-cat-surgery-r8",
+    "type": "REQUIRES",
+    "to": "node-req-pref-validity-5y",
+    "evidence": {
+      "document_id": "doc-hiroshima-pref-community-cat-application",
+      "locator": "３ 地域猫活動に係る不妊去勢手術実施制度（無料）について"
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "edge-hiroshima-026",
+    "from": "node-proc-pref-cooperation-request",
+    "type": "PRECEDES",
+    "to": "node-proc-pref-surgery-application",
+    "evidence": {
+      "document_id": "doc-hiroshima-pref-community-cat-application",
+      "locator": "３",
+      "quote": "事前に地域猫活動協力要請の手続きを行った上で"
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "edge-hiroshima-027",
+    "from": "node-program-hiroshima-city-community-cat-support",
+    "type": "EVIDENCED_BY",
+    "to": "node-doc-hiroshima-city-community-cat-yoryo",
+    "evidence": {
+      "document_id": "doc-hiroshima-city-community-cat-yoryo",
+      "locator": "全体"
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "edge-hiroshima-028",
+    "from": "node-program-hiroshima-city-community-cat-support",
+    "type": "EVIDENCED_BY",
+    "to": "node-doc-hiroshima-city-community-cat-guideline",
+    "evidence": {
+      "document_id": "doc-hiroshima-city-community-cat-guideline",
+      "locator": "全体"
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "edge-hiroshima-029",
+    "from": "node-program-hiroshima-city-community-cat-support",
+    "type": "EVIDENCED_BY",
+    "to": "node-doc-hiroshima-city-community-cat-application",
+    "evidence": {
+      "document_id": "doc-hiroshima-city-community-cat-application",
+      "locator": "全体"
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "edge-hiroshima-030",
+    "from": "node-program-hiroshima-city-community-cat-support",
+    "type": "EVIDENCED_BY",
+    "to": "node-doc-hiroshima-city-community-cat-page",
+    "evidence": {
+      "document_id": "doc-hiroshima-city-community-cat-page",
+      "locator": "全体"
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "edge-hiroshima-031",
+    "from": "node-program-hiroshima-pref-community-cat-cooperation",
+    "type": "EVIDENCED_BY",
+    "to": "node-doc-hiroshima-pref-community-cat-application",
+    "evidence": {
+      "document_id": "doc-hiroshima-pref-community-cat-application",
+      "locator": "全体"
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "edge-hiroshima-032",
+    "from": "node-program-hiroshima-pref-community-cat-cooperation",
+    "type": "EVIDENCED_BY",
+    "to": "node-doc-hiroshima-pref-community-cat-criteria",
+    "evidence": {
+      "document_id": "doc-hiroshima-pref-community-cat-criteria",
+      "locator": "全体"
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "edge-hiroshima-033",
+    "from": "node-program-hiroshima-pref-community-cat-cooperation",
+    "type": "EVIDENCED_BY",
+    "to": "node-doc-hiroshima-pref-center-cooperation",
+    "evidence": {
+      "document_id": "doc-hiroshima-pref-center-cooperation",
+      "locator": "全体"
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "edge-hiroshima-034",
+    "from": "node-program-hiroshima-pref-community-cat-cooperation",
+    "type": "EVIDENCED_BY",
+    "to": "node-doc-hiroshima-pref-procedure-flow",
+    "evidence": {
+      "document_id": "doc-hiroshima-pref-procedure-flow",
+      "locator": "全体"
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "edge-hiroshima-035",
+    "from": "node-program-hiroshima-pref-community-cat-surgery-r8",
+    "type": "EVIDENCED_BY",
+    "to": "node-doc-hiroshima-pref-surgery-clinic-r8",
+    "evidence": {
+      "document_id": "doc-hiroshima-pref-surgery-clinic-r8",
+      "locator": "全体"
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "edge-hiroshima-036",
+    "from": "node-program-hiroshima-pref-community-cat-surgery-r8",
+    "type": "EVIDENCED_BY",
+    "to": "node-doc-hiroshima-pref-surgery-center-r8",
+    "evidence": {
+      "document_id": "doc-hiroshima-pref-surgery-center-r8",
+      "locator": "全体"
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "edge-hiroshima-037",
+    "from": "node-program-hiroshima-pref-community-cat-surgery-r8",
+    "type": "EVIDENCED_BY",
+    "to": "node-doc-hiroshima-pref-community-cat-application",
+    "evidence": {
+      "document_id": "doc-hiroshima-pref-community-cat-application",
+      "locator": "全体"
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "ai_candidate"
+  },
+  {
+    "id": "edge-hiroshima-038",
+    "from": "node-program-hiroshima-pref-community-cat-surgery-r8",
+    "type": "EVIDENCED_BY",
+    "to": "node-doc-hiroshima-pref-community-cat-approved",
+    "evidence": {
+      "document_id": "doc-hiroshima-pref-community-cat-approved",
+      "locator": "全体"
+    },
+    "effective_from": null,
+    "effective_to": null,
+    "review_status": "ai_candidate"
+  }
+]
