@@ -13,7 +13,9 @@ import {
   parseRunJsonl,
   renderMarkdown,
   renderPrompt,
+  rescoreTrials,
   runBenchmark,
+  sha256,
   unsupportedKeywords,
   type RunOptions,
   type Suite,
@@ -121,6 +123,40 @@ describe("データの読み込み", () => {
       expect(renderPrompt(m.template, suite.rule, caseText(`e${i + 1}`))).toBe(req.prompt);
       expect(m.schema).toEqual(req.format);
     }
+  });
+});
+
+describe("期待値の網羅", () => {
+  it("申請者の事実が欠けたケースは読み込みでエラーにする", async () => {
+    const { mkdtemp, cp, writeFile, rm } = await import("node:fs/promises");
+    const os = await import("node:os");
+    const tmp = await mkdtemp(path.join(os.tmpdir(), "nekogov-"));
+    try {
+      await cp(ROOT, tmp, { recursive: true });
+      const c = { ...suite.cases[0]!, expected: { resides_in_city: true } };
+      await writeFile(path.join(tmp, "extraction/cases-development.jsonl"), JSON.stringify(c) + "\n");
+      await expect(loadSuite(tmp)).rejects.toThrow(/申請者の事実がない/);
+    } finally {
+      await rm(tmp, { recursive: true, force: true });
+    }
+  });
+
+  it("記録済みの試行を、いまの期待値で採点し直せる（推論はしない）", async () => {
+    // 期待値が3項目だけだった頃の記録を想定する
+    const provider = new FakeProvider(() => ({
+      response: JSON.stringify({ resides_in_city: true, applied_before_surgery: false, household_subsidized_count_this_year: 1, requested_count: 1 }),
+    }));
+    const { trials } = await run(options({ methodIds: ["values"], caseIds: ["e3"] }), provider);
+    const old = trials.map((t) => ({
+      ...t,
+      scores: { resides_in_city: "correct", household_subsidized_count_this_year: "correct", requested_count: "correct" },
+      exact: true,
+      dangerous: false,
+    }));
+    const [re] = rescoreTrials(old, suite, sha256);
+    expect(re!.scores!.applied_before_surgery).toBe("false_positive");
+    expect(re!.dangerous).toBe(true);
+    expect(() => rescoreTrials([{ ...old[0]!, text_hash: "sha256:x" }], suite, sha256)).toThrow(/原文が記録時と違う/);
   });
 });
 

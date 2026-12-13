@@ -2,7 +2,7 @@ import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { loadDataset } from "../dataset/load.ts";
-import { PatternSet, extractionSchema, patternSetErrors } from "../facts/index.ts";
+import { PatternSet, applicantFacts, extractionSchema, patternSetErrors } from "../facts/index.ts";
 import { ExtractionCase, MethodSet, type ExtractionMethod, type Rule } from "../schemas/index.ts";
 import { unsupportedKeywords } from "./json-schema-check.ts";
 
@@ -65,6 +65,14 @@ export async function loadSuite(root: string): Promise<Suite> {
     });
   const wrongRule = cases.filter((c) => c.rule_id !== rule.id).map((c) => c.case_id);
   if (wrongRule.length > 0) throw new Error(`ルールの違うケースがある: ${wrongRule.join(", ")}`);
+  // 期待値が申請者の事実を網羅していないと、採点されない項目の誤りが集計に表れない
+  const applicant = applicantFacts(rule).map((f) => f.name);
+  for (const c of cases) {
+    const missing = applicant.filter((f) => !(f in c.expected));
+    const extra = Object.keys(c.expected).filter((f) => !applicant.includes(f));
+    if (missing.length > 0) throw new Error(`ケース ${c.case_id} の期待値に申請者の事実がない: ${missing.join(", ")}（記載がなければ null にする）`);
+    if (extra.length > 0) throw new Error(`ケース ${c.case_id} の期待値に申請者の事実でない項目がある: ${extra.join(", ")}`);
+  }
   const ids = cases.map((c) => c.case_id);
   if (new Set(ids).size !== ids.length) throw new Error("case_id が重複している");
 

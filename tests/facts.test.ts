@@ -201,12 +201,12 @@ describe("パターン抽出（LLM を使わない基準 R6、開発用ケース
     const scores = cases.map((c) => scoreCase(c, extractWithPatterns(patterns, rule, c.text)));
     expect(summarize(scores)).toEqual({
       correct: 32,
-      correct_null: 9,
+      correct_null: 53,
       wrong_value: 0,
       false_positive: 0,
       abstained: 10,
       rejected: 0,
-      fields: 51,
+      fields: 95,
       cases: 19,
       exact_cases: 11,
       dangerous_cases: 0,

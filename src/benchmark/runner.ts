@@ -229,7 +229,7 @@ function baseTrial(
 }
 
 /** 採点。facts を指定した方式は、その事実だけを採点する。 */
-function score(c: ExtractionCase, facts: UserFact[], only: string[] | null) {
+export function score(c: ExtractionCase, facts: UserFact[], only: string[] | null) {
   const expected = only === null ? c.expected : Object.fromEntries(Object.entries(c.expected).filter(([k]) => only.includes(k)));
   const s = scoreCase({ ...c, expected }, facts);
   return { scores: s.fields, exact: s.exact, dangerous: s.dangerous };
