@@ -35,7 +35,8 @@
     {
       "name": "accepting_applications",
       "description": "予算額に達しておらず、受付が続いているか（制度側の状態）",
-      "type": "boolean"
+      "type": "boolean",
+      "kind": "program_state"
     }
   ],
   "eligibility": {

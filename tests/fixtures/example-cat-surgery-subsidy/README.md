@@ -10,3 +10,10 @@
 ```sh
 node src/cli/validate.ts tests/fixtures/example-cat-surgery-subsidy
 ```
+
+## extraction/
+
+- `patterns-v1.json`：申請者の事実をパターンで抽出する定義（LLM を使わない基準 R6）
+- `cases-development.jsonl`：抽出の評価ケース（開発用）。報告書の E1〜E6・U・C と、報告書 10.2・11.3 の追加ケース。期待値は採点にだけ使い、抽出器やプロンプトには渡さない
+
+パターンはこのケースを見ながら作ったものです。結果を未知の文章での性能として扱わないでください。評価用のケースは別に作ります。

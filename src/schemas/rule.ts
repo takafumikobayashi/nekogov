@@ -73,6 +73,10 @@ export const FactDefinition = z
     name: FactName,
     description: z.string().min(1),
     type: z.enum(["string", "number", "boolean", "date"]),
+    kind: z
+      .enum(["applicant", "program_state"])
+      .optional()
+      .describe("applicant: 申請者に関する事実（既定）。program_state: 受付状況など制度側の状態で、利用者の文章からは抽出しない"),
     integer: z.boolean().optional().describe("number のとき整数に限る"),
     minimum: z.number().optional().describe("number の下限（含む）"),
     maximum: z.number().optional().describe("number の上限（含む）"),

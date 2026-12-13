@@ -1,0 +1,119 @@
+{
+  "rule_id": "rule-example-cat-surgery-subsidy-v1",
+  "description": "（架空）助成制度 v1 の申請者の事実をパターンで抽出する基準（R6）。開発用ケースを見ながら作ったもの",
+  "facts": [
+    {
+      "fact": "resides_in_city",
+      "patterns": [
+        {
+          "regex": "市内(?:に|で)住んで(?:います|いる|おり)",
+          "value": true
+        },
+        {
+          "regex": "市内在住",
+          "value": true
+        },
+        {
+          "regex": "市外(?:に|で)住んで(?:います|いる|おり)",
+          "value": false
+        },
+        {
+          "regex": "市外在住",
+          "value": false
+        },
+        {
+          "regex": "市内(?:に|には)住んでいません",
+          "value": false
+        }
+      ],
+      "blockers": [
+        {
+          "regex": "以前|前は|昔|引っ越|転居|姉|兄|妹|弟|母|父|祖父|祖母|家族|友人|知人|実家|親戚|近所",
+          "reason": "過去・予定・第三者の居住地の可能性",
+          "scope": "sentence"
+        },
+        {
+          "regex": "いや、|訂正|正確には|間違",
+          "reason": "訂正の表現がある",
+          "scope": "anywhere"
+        }
+      ]
+    },
+    {
+      "fact": "cat_kept_by_applicant",
+      "patterns": [
+        {
+          "regex": "飼っている(?:メス猫|オス猫|猫)",
+          "value": true
+        }
+      ],
+      "blockers": [
+        {
+          "regex": "野良|預か|姉|兄|妹|弟|母|父|祖父|祖母|家族|友人|知人|実家|親戚|近所",
+          "reason": "申請者が飼育していない猫の可能性",
+          "scope": "sentence"
+        },
+        {
+          "regex": "いや、|訂正|正確には|間違",
+          "reason": "訂正の表現がある",
+          "scope": "anywhere"
+        }
+      ]
+    },
+    {
+      "fact": "household_subsidized_count_this_year",
+      "patterns": [
+        {
+          "regex": "{N}匹(?!目)[^。]*?助成を受け(?:ました|ています)"
+        },
+        {
+          "regex": "まだ[^。]*?受けていません",
+          "value": 0
+        }
+      ],
+      "blockers": [
+        {
+          "regex": "昨年度|去年|前年度|昨年|以前|申請し(?:ました|た)(?:が|けど)|別の世帯|姉|兄|妹|弟|母|父|祖父|祖母|家族|友人|知人|実家|親戚|近所",
+          "reason": "年度・世帯・受給の有無が今年度の同一世帯と限らない",
+          "scope": "sentence"
+        },
+        {
+          "regex": "いや、|訂正|正確には|間違",
+          "reason": "訂正の表現がある",
+          "scope": "anywhere"
+        }
+      ]
+    },
+    {
+      "fact": "requested_count",
+      "patterns": [
+        {
+          "regex": "{N}匹(?!目)の猫[^。]*?手術を受ける予定"
+        },
+        {
+          "regex": "新たに{N}匹(?!目)"
+        },
+        {
+          "regex": "今回は?{N}匹(?!目)"
+        }
+      ],
+      "blockers": [
+        {
+          "regex": "{N}匹目",
+          "reason": "序数（何匹目）は今回の申請頭数と限らない",
+          "scope": "anywhere"
+        },
+        {
+          "regex": "かもしれ|迷って|検討",
+          "reason": "予定が確定していない",
+          "scope": "sentence"
+        },
+        {
+          "regex": "いや、|訂正|正確には|間違",
+          "reason": "訂正の表現がある",
+          "scope": "anywhere"
+        }
+      ]
+    }
+  ]
+}

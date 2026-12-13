@@ -37,6 +37,14 @@
               "date"
             ]
           },
+          "kind": {
+            "description": "applicant: 申請者に関する事実（既定）。program_state: 受付状況など制度側の状態で、利用者の文章からは抽出しない",
+            "type": "string",
+            "enum": [
+              "applicant",
+              "program_state"
+            ]
+          },
           "integer": {
             "description": "number のとき整数に限る",
             "type": "boolean"
